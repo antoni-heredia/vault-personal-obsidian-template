@@ -1,0 +1,14 @@
+# Salidas de prueba al generar la plantilla en local
+/out/
+/prueba*/
+/test-*/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (copier se instala fuera, pero por si acaso)
+__pycache__/
+*.py[cod]
+.venv/

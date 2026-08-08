@@ -1,0 +1,47 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 📅 Diario
+
+La nota diaria es la puerta de entrada del día: se abre por la mañana, se captura ahí todo lo que surge y por la noche se procesa lo que merezca quedarse.
+
+**Atajo:** `Ctrl+Shift` → *Abrir nota de hoy*.
+Las notas se guardan como `{{ dir_diario }}/{{ anio }}/YYYY-MM-DD.md`.
+
+## Últimos días
+
+```dataview
+LIST
+FROM "{{ dir_diario }}"
+WHERE file.name != "{{ n_diario }}"
+SORT file.name DESC
+LIMIT 14
+```
+
+*(Requiere el plugin Dataview.)*
+
+← [[Home]]
+{% else %}
+# 📅 Journal
+
+The daily note is the day's front door: you open it in the morning, capture everything that comes up there, and in the evening process whatever deserves to stay.
+
+**Shortcut:** `Ctrl+Shift` → *Open today's daily note*.
+Notes are stored as `{{ dir_diario }}/{{ anio }}/YYYY-MM-DD.md`.
+
+## Recent days
+
+```dataview
+LIST
+FROM "{{ dir_diario }}"
+WHERE file.name != "{{ n_diario }}"
+SORT file.name DESC
+LIMIT 14
+```
+
+*(Requires the Dataview plugin.)*
+
+← [[Home]]
+{% endif %}

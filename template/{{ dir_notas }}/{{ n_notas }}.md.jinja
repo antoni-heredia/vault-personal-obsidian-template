@@ -1,0 +1,65 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 🧠 Notas
+
+Notas permanentes al estilo Zettelkasten. Esta es la parte del vault que se vuelve más valiosa con los años, mientras que Proyectos y Áreas se vacían y se renuevan.
+
+## Las cuatro reglas
+
+1. **Una nota, una idea.** Si necesitas la palabra "y" en el título, probablemente son dos notas.
+2. **Con tus palabras.** Copiar y pegar no es entender. Reescribir sí.
+3. **Título como afirmación.** No *"Interés compuesto"* sino *"El interés compuesto premia el tiempo, no la cantidad"*. Así el título ya te dice qué pensabas.
+4. **Mínimo dos enlaces.** Una nota sin enlaces se pierde. Al enlazarla, explica en una frase *por qué* la conectas.
+
+## Cómo nace una nota
+
+Lees algo en `{{ dir_recursos }}` → te llama la atención una idea → la reescribes con tus palabras en una nota nueva (`{{ tpl_permanente }}`) → la enlazas con lo que ya tenías.
+
+## Todas las notas
+
+```dataview
+LIST
+FROM "{{ dir_notas }}"
+WHERE file.name != "{{ n_notas }}"
+SORT file.ctime DESC
+```
+
+## Huérfanas (sin enlaces entrantes)
+
+Usa el panel de **Archivos no enlazados** o el grafo local para encontrarlas. Son candidatas a revisar y conectar.
+
+← [[Home]]
+{% else %}
+# 🧠 Notes
+
+Permanent notes, Zettelkasten style. This is the part of the vault that gets more valuable over the years, while Projects and Areas empty out and refill.
+
+## The four rules
+
+1. **One note, one idea.** If the title needs the word "and", it's probably two notes.
+2. **In your own words.** Copy-paste is not understanding. Rewriting is.
+3. **Title as a claim.** Not *"Compound interest"* but *"Compound interest rewards time, not amount"*. That way the title already tells you what you thought.
+4. **At least two links.** A note with no links gets lost. When linking, explain in one sentence *why* you connect it.
+
+## How a note is born
+
+You read something in `{{ dir_recursos }}` → an idea catches your attention → you rewrite it in your own words in a new note (`{{ tpl_permanente }}`) → you link it to what you already had.
+
+## All notes
+
+```dataview
+LIST
+FROM "{{ dir_notas }}"
+WHERE file.name != "{{ n_notas }}"
+SORT file.ctime DESC
+```
+
+## Orphans (no incoming links)
+
+Use the **Unlinked files** pane or the local graph to find them. They're the candidates to review and connect.
+
+← [[Home]]
+{% endif %}

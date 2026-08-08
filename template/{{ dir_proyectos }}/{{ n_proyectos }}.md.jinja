@@ -1,0 +1,47 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 🎯 Proyectos
+
+Un proyecto es un esfuerzo con **fecha de fin** y un **resultado concreto**. Si no puedes decir cuándo estará terminado, no es un proyecto: es un área.
+
+Ejemplos: *Reformar la cocina*, *Aprender a nadar a crol*, *Preparar la declaración de la renta*.
+
+Cada proyecto es una nota creada con la plantilla `{{ tpl_proyecto }}`. Cuando termina (o se abandona), se mueve a `{{ dir_archivo }}`.
+
+## Activos
+
+```dataview
+TABLE estado, deadline AS "Fecha límite", area AS "Área"
+FROM "{{ dir_proyectos }}"
+WHERE file.name != "{{ n_proyectos }}"
+SORT deadline ASC
+```
+
+*(Requiere el plugin Dataview.)*
+
+← [[Home]]
+{% else %}
+# 🎯 Projects
+
+A project is an effort with an **end date** and a **concrete outcome**. If you can't say when it will be finished, it isn't a project: it's an area.
+
+Examples: *Remodel the kitchen*, *Learn front crawl*, *File this year's tax return*.
+
+Each project is a note created from the `{{ tpl_proyecto }}` template. When it finishes (or is abandoned), it moves to `{{ dir_archivo }}`.
+
+## Active
+
+```dataview
+TABLE status, deadline AS "Deadline", area AS "Area"
+FROM "{{ dir_proyectos }}"
+WHERE file.name != "{{ n_proyectos }}"
+SORT deadline ASC
+```
+
+*(Requires the Dataview plugin.)*
+
+← [[Home]]
+{% endif %}

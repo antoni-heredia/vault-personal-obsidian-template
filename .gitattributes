@@ -1,0 +1,5 @@
+# Todo con finales de línea LF, también en Windows.
+#
+# No es cosmético: el vault generado incluye instalar-plugins.sh, y un shebang
+# terminado en CRLF hace que bash falle con "bad interpreter" en macOS y Linux.
+* text=auto eol=lf

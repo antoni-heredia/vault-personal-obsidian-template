@@ -1,0 +1,62 @@
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+{%- set V_SEMANA = '{{date:YYYY-[W]WW}}' -%}
+---
+{% if es %}tags:
+  - revision
+fecha: {{ V_FECHA }}{% else %}tags:
+  - review
+date: {{ V_FECHA }}{% endif %}
+---
+{% if es %}
+# Revisión semanal — {{ V_SEMANA }}
+
+Media hora a la semana. Es lo que evita que el vault se convierta en un desván.
+
+## 1. Vaciar
+
+- [ ] `{{ dir_inbox }}` a cero: cada nota a Proyecto, Área, Recurso, Nota o Archivo
+- [ ] Repasar capturas de las notas diarias de la semana
+
+## 2. Revisar
+
+- [ ] Cada proyecto activo: ¿cuál es el siguiente paso concreto?
+- [ ] ¿Algún proyecto lleva semanas sin moverse? Decidir: retomarlo o archivarlo
+- [ ] Mover lo terminado a `{{ dir_archivo }}`
+
+## 3. Conectar
+
+- [ ] Notas nuevas de `{{ dir_notas }}`: ¿tienen sus dos enlaces?
+- [ ] Mirar el grafo: ¿hay islas que deberían tocarse?
+
+## 4. Mirar atrás
+
+- **Lo mejor de la semana:**
+- **Lo que se atascó:**
+- **Foco de la semana que viene:**
+{% else %}
+# Weekly review — {{ V_SEMANA }}
+
+Half an hour a week. It's what stops the vault turning into an attic.
+
+## 1. Empty
+
+- [ ] `{{ dir_inbox }}` to zero: every note to a Project, Area, Resource, Note or the Archive
+- [ ] Go through the captures in this week's daily notes
+
+## 2. Review
+
+- [ ] Every active project: what's the concrete next step?
+- [ ] Has any project sat still for weeks? Decide: pick it up or archive it
+- [ ] Move what's finished to `{{ dir_archivo }}`
+
+## 3. Connect
+
+- [ ] New notes in `{{ dir_notas }}`: do they have their two links?
+- [ ] Look at the graph: are there islands that should be touching?
+
+## 4. Look back
+
+- **Best of the week:**
+- **What got stuck:**
+- **Focus for next week:**
+{% endif %}

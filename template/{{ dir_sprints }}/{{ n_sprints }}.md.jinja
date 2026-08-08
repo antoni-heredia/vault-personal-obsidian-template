@@ -1,0 +1,217 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 🏃 Sprints
+
+## Qué papel juega esto
+
+Los sprints **no son otro sitio donde guardar cosas**. Son una capa de tiempo encima de PARA:
+
+- `{{ dir_proyectos }}` responde **qué** quiero conseguir y **por qué**.
+- `{{ dir_sprints }}` responde **qué de todo eso hago en las próximas dos semanas**.
+
+Un sprint no crea trabajo nuevo: *selecciona* trabajo que ya existe en tus proyectos y áreas. Si algo aparece en el sprint pero no está en ningún proyecto, o es un recado suelto de cinco minutos, o te falta un proyecto por crear.
+
+## La cadencia
+
+**Sprint de 2 semanas**, de lunes a domingo, nombrado por su semana ISO de inicio: `{{ sprint_semana }}` cubre del {{ sprint_inicio }} al {{ sprint_fin }}.
+
+Dos semanas es el punto dulce para uso personal: una semana se come entera por cualquier imprevisto, y un mes es demasiado tiempo para notar que te has desviado. Si ves que no llegas nunca, el problema casi siempre es de compromiso excesivo, no de duración.
+
+| Cuándo | Qué | Cuánto |
+|---|---|---|
+| Lunes de la semana 1 | **Planificación:** elegir objetivo y compromiso | 30 min |
+| Cada mañana | **Check:** mirar el tablero, elegir la tarea del día | 2 min |
+| Viernes de la semana 1 | **Medio sprint:** ¿voy bien o recorto? | 5 min |
+| Domingo de la semana 2 | **Revisión + retro:** cerrar y aprender | 30 min |
+
+El check diario cabe en la sección *"Las tres de hoy"* de tu nota diaria. No necesita nota propia.
+
+## Las piezas
+
+Cada sprint son dos notas:
+
+1. **La nota de sprint** (`{{ sprint_semana }}`) — el objetivo, el compromiso, los impedimentos y la retrospectiva. Es lo que releerás dentro de seis meses.
+2. **El tablero** (`{{ sprint_semana }} {{ suf_tablero }}`) — un Kanban para el día a día. Es donde arrastras tarjetas, no donde piensas.
+
+Ambas viven en su propia subcarpeta dentro del año: `{{ dir_sprints }}/{{ anio }}/{{ sprint_semana }}/`. En la raíz solo quedan las dos notas permanentes, esta y el [[{{ n_backlog }}]], que es único: la piscina de la que sacas trabajo cada vez que planificas.
+
+**Flujo de una tarea:**
+
+```
+Inbox o proyecto
+      ↓
+[[{{ n_backlog }}]] · "Sin refinar" → "Listo para un sprint"
+      ↓ (planificación del lunes)
+[[{{ sprint_semana }} {{ suf_tablero }}]] · "Comprometido" → "En curso" → "Hecho"
+      ↓ (lectura automática con Tasks)
+[[{{ sprint_semana }}]] · secciones "Compromiso" y "Cierre" actualizadas
+```
+
+- **El Backlog** es donde viven *todas* las tareas sin asignar — hoy, algún día, sin refinar.
+- **El tablero del sprint** es donde viven *estas dos semanas*.
+- **La nota de sprint** es el resumen: lee del tablero con consultas, nunca duplica.
+
+La tarea existe en un solo archivo. La nota la consulta, no la copia.
+
+## Cómo se escribe una tarea
+
+Una tarjeta del tablero es una línea, y opcionalmente un cuerpo debajo (Shift+Enter dentro de la tarjeta):
+
+```markdown
+- [ ] Escribir el guion del vídeo [[Proyecto Canal]] 📅 {{ sprint_fin }} ⏫
+      Enfoque: los tres errores, no el tutorial completo.
+      Hecho cuando: hay un borrador que se puede grabar de un tirón.
+```
+
+- **El título es verbo + resultado.** "Guion" no es una tarea; "escribir el guion" sí.
+- **El enlace al proyecto no es decoración**: si no sale de ningún proyecto, o es un recado o te falta un proyecto.
+- **El cuerpo es para el contexto y el criterio de "hecho".** Es lo que te ahorra los diez minutos de recordar qué querías decir cuando vuelvas el jueves.
+- **Los emojis son sintaxis del plugin Tasks:** `📅` vencimiento, `⏫`/`🔽` prioridad, `🔁` recurrente. Al marcarla, Tasks añade `✅` con la fecha.
+
+**El estado no se escribe: es la columna.** Comprometido, En curso, Bloqueado y Hecho son estados, y arrastrar la tarjeta ya los cambia. Si además apuntaras `estado::` en el texto tendrías dos verdades que se separan el primer día que arrastres sin editar.
+
+> [!warning] No mezcles los dos sistemas de fechas
+> Kanban trae su propio botón de fecha (`@{...}`) y Tasks usa `📅`. Usa solo `📅`, o acabarás con dos fechas distintas en la misma tarjeta y ninguna consulta que las vea a las dos. En las tarjetas de Kanban los emojis de Tasks se ven como texto tal cual: es feo pero funciona.
+
+## Marcar un check desde la nota de sprint
+
+Cuando abres la nota del sprint y ves el bloque de **Compromiso**, cada tarea es clickeable. Si marcas el checkbox ahí, **Tasks actualiza el archivo fuente** — el tablero. La tarjeta se marca completada y Kanban la archiva con fecha.
+
+**Una tarea, tres vistas (misma fuente):**
+
+- Marcas el checkbox en el **tablero** → se marca en la nota.
+- Marcas el checkbox en la **nota de sprint** → se marca en el tablero.
+- Arrastras a **✅ Hecho** en el tablero → se marca automáticamente.
+
+## Las tres reglas que hacen que funcione
+
+**1. Un solo objetivo de sprint.** Una frase que describa el resultado, no la lista de tareas. Si el sprint saliera mal en todo menos en esto, ¿seguiría habiendo valido la pena? Ese es el objetivo.
+
+**2. Compromete menos de lo que crees que cabe.** La regla práctica para uso personal: cuenta las horas realistas que tienes libres en dos semanas y compromete el **60%**. El resto se lo comen los imprevistos, siempre. Un sprint que se termina al 100% enseña más que uno al 50%, porque el segundo no te dice si fallaste al planificar o al ejecutar.
+
+**3. Lo que entra en el sprint no se toca hasta que acaba.** Si aparece algo urgente a mitad, va al Backlog, no al tablero. La excepción es real (una urgencia de verdad), pero entonces algo tiene que **salir** del sprint a cambio. Anótalo en los impedimentos: eso es justo lo que la retro necesita saber.
+
+## Sprints
+
+```dataview
+TABLE estado, inicio, fin, objetivo
+FROM "{{ dir_sprints }}"
+WHERE contains(tags, "sprint")
+SORT inicio DESC
+```
+
+*(Requiere el plugin Dataview.)*
+
+- [[{{ sprint_semana }}|Sprint {{ sprint_semana }}]] — actual
+
+← [[Home]]
+{% else %}
+# 🏃 Sprints
+
+## What this is for
+
+Sprints are **not another place to store things**. They're a time layer on top of PARA:
+
+- `{{ dir_proyectos }}` answers **what** you want to achieve and **why**.
+- `{{ dir_sprints }}` answers **which part of that you're doing in the next two weeks**.
+
+A sprint doesn't create new work: it *selects* work that already exists in your projects and areas. If something shows up in the sprint but isn't in any project, it's either a five-minute errand or you're missing a project.
+
+## The cadence
+
+**Two-week sprint**, Monday to Sunday, named after its starting ISO week: `{{ sprint_semana }}` covers {{ sprint_inicio }} to {{ sprint_fin }}.
+
+Two weeks is the sweet spot for personal use: one week gets eaten whole by any surprise, and a month is too long to notice you've drifted. If you never manage to finish, the problem is almost always over-commitment, not duration.
+
+| When | What | How long |
+|---|---|---|
+| Monday of week 1 | **Planning:** pick the goal and the commitment | 30 min |
+| Every morning | **Check-in:** look at the board, pick today's task | 2 min |
+| Friday of week 1 | **Mid-sprint:** on track, or do I cut? | 5 min |
+| Sunday of week 2 | **Review + retro:** close it out and learn | 30 min |
+
+The daily check-in fits in the *"Today's three"* section of your daily note. It doesn't need its own note.
+
+## The pieces
+
+Each sprint is two notes:
+
+1. **The sprint note** (`{{ sprint_semana }}`) — the goal, the commitment, the impediments and the retro. This is what you'll reread in six months.
+2. **The board** (`{{ sprint_semana }} {{ suf_tablero }}`) — a Kanban for day-to-day work. It's where you drag cards, not where you think.
+
+Both live in their own subfolder inside the year: `{{ dir_sprints }}/{{ anio }}/{{ sprint_semana }}/`. Only the two permanent notes stay at the root: this one and the [[{{ n_backlog }}]], which is a single pool you pull work from every time you plan.
+
+**A task's journey:**
+
+```
+Inbox or project
+      ↓
+[[{{ n_backlog }}]] · "Unrefined" → "Ready for a sprint"
+      ↓ (Monday planning)
+[[{{ sprint_semana }} {{ suf_tablero }}]] · "Committed" → "In progress" → "Done"
+      ↓ (read automatically by Tasks)
+[[{{ sprint_semana }}]] · "Commitment" and "Close" sections updated
+```
+
+- **The Backlog** is where *all* unassigned tasks live — now, someday, unrefined.
+- **The sprint board** is where *these two weeks* live.
+- **The sprint note** is the summary: it reads from the board with queries, it never duplicates.
+
+The task exists in exactly one file. The note queries it, it doesn't copy it.
+
+## How to write a task
+
+A board card is one line, and optionally a body underneath (Shift+Enter inside the card):
+
+```markdown
+- [ ] Write the video script [[Channel Project]] 📅 {{ sprint_fin }} ⏫
+      Angle: the three mistakes, not the full tutorial.
+      Done when: there's a draft that can be recorded in one take.
+```
+
+- **The title is verb + outcome.** "Script" isn't a task; "write the script" is.
+- **The project link isn't decoration**: if it doesn't come from a project, it's either an errand or you're missing a project.
+- **The body is for context and the definition of done.** It's what saves you the ten minutes of remembering what you meant when you come back on Thursday.
+- **The emoji are Tasks plugin syntax:** `📅` due, `⏫`/`🔽` priority, `🔁` recurring. When you tick it, Tasks appends `✅` with the date.
+
+**Status isn't written: it's the column.** Committed, In progress, Blocked and Done are states, and dragging the card already changes them. If you also wrote `status::` in the text you'd have two truths that drift apart the first day you drag without editing.
+
+> [!warning] Don't mix the two date systems
+> Kanban has its own date button (`@{...}`) and Tasks uses `📅`. Use `📅` only, or you'll end up with two different dates on the same card and no query that sees both. On Kanban cards, Tasks emoji show up as literal text: ugly, but it works.
+
+## Ticking a checkbox from the sprint note
+
+When you open the sprint note and see the **Commitment** block, every task is clickable. If you tick the checkbox there, **Tasks updates the source file** — the board. The card is marked complete and Kanban archives it with a date.
+
+**One task, three views (same source):**
+
+- Tick the checkbox on the **board** → it's ticked in the note.
+- Tick the checkbox in the **sprint note** → it's ticked on the board.
+- Drag to **✅ Done** on the board → it's ticked automatically.
+
+## The three rules that make this work
+
+**1. One sprint goal.** A sentence describing the outcome, not the task list. If the sprint went badly on everything except this, would it still have been worth it? That's the goal.
+
+**2. Commit to less than you think fits.** The practical rule for personal use: count the realistic free hours you have over two weeks and commit **60%** of them. The rest gets eaten by surprises, always. A sprint you finish at 100% teaches you more than one at 50%, because the second doesn't tell you whether you failed at planning or at execution.
+
+**3. What's in the sprint doesn't get touched until it ends.** If something urgent shows up mid-sprint, it goes to the Backlog, not the board. The exception is real (a genuine emergency), but then something has to **leave** the sprint in exchange. Note it in the impediments: that's exactly what the retro needs to know.
+
+## Sprints
+
+```dataview
+TABLE status, start, end, goal
+FROM "{{ dir_sprints }}"
+WHERE contains(tags, "sprint")
+SORT start DESC
+```
+
+*(Requires the Dataview plugin.)*
+
+- [[{{ sprint_semana }}|Sprint {{ sprint_semana }}]] — current
+
+← [[Home]]
+{% endif %}

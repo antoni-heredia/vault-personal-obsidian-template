@@ -1,0 +1,53 @@
+{
+  "choices": [
+    {
+      "id": "9bf44f03-8a56-4f1c-b55a-2b9741673cfe",
+      "name": "{% if es %}Crear sprint{% else %}Create sprint{% endif %}",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "name": "{% if es %}Crear sprint{% else %}Create sprint{% endif %}",
+        "id": "50c63fa3-573b-4e59-92c3-65d26ec355d4",
+        "commands": [
+          {
+            "name": "crear-sprint",
+            "type": "UserScript",
+            "id": "fa19bef9-f4c8-442e-be7f-20b6236f5c6e",
+            "path": "{{ dir_meta }}/{{ dir_scripts }}/crear-sprint.js",
+            "settings": {}
+          }
+        ]
+      }
+    }
+  ],
+  "inputPrompt": "single-line",
+  "persistInputPromptDrafts": true,
+  "useSelectionAsCaptureValue": true,
+  "searchNestedChoices": true,
+  "templateFolderLauncherRow": "bottom",
+  "devMode": false,
+  "templateFolderPaths": [
+    "{{ dir_meta }}/{{ dir_plantillas }}"
+  ],
+  "announceUpdates": "major",
+  "globalVariables": {},
+  "onePageInputEnabled": false,
+  "disableOnlineFeatures": true,
+  "enableUriCallbacks": false,
+  "enableRibbonIcon": false,
+  "showCaptureNotification": true,
+  "showInputCancellationNotification": false,
+  "enableTemplatePropertyTypes": false,
+  "dateAliases": {
+    "t": "today",
+    "tm": "tomorrow",
+    "yd": "yesterday",
+    "nw": "next week",
+    "nm": "next month",
+    "ny": "next year",
+    "lw": "last week",
+    "lm": "last month",
+    "ly": "last year"
+  }
+}

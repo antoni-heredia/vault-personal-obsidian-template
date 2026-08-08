@@ -1,0 +1,96 @@
+{%- set V_TITULO = '{{title}}' -%}
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+---
+{% if es %}tags:
+  - lectura
+tipo: libro
+autor:
+año:
+estado: leyendo
+valoracion:
+enlace:
+empezado: {{ V_FECHA }}
+terminado:{% else %}tags:
+  - reading
+type: book
+author:
+year:
+status: reading
+rating:
+link:
+started: {{ V_FECHA }}
+finished:{% endif %}
+---
+
+# {{ V_TITULO }}
+{% if es %}
+> [!info] Ficha
+> **Autor:**
+> **Tipo:** libro / artículo / vídeo / podcast / curso
+> **Fuente:**
+
+## 💡 En una frase
+
+*La tesis central, con mis palabras. Si no puedo escribirla, es que no lo he entendido.*
+
+## ✍️ Ideas y subrayados
+
+*Cita literal entre comillas, y debajo mi comentario. Lo importante es el comentario.*
+
+>
+
+**Mi lectura:**
+
+---
+
+>
+
+**Mi lectura:**
+
+## 🧠 Qué me llevo
+
+*Ideas que merecen convertirse en nota permanente en `{{ dir_notas }}`. Enlázalas aquí cuando las escribas.*
+
+-
+
+## 🔗 Me recuerda a
+
+*Con qué de lo que ya sabía conecta o choca esto.*
+
+-
+{% else %}
+> [!info] Details
+> **Author:**
+> **Type:** book / article / video / podcast / course
+> **Source:**
+
+## 💡 In one sentence
+
+*The central claim, in my own words. If I can't write it, I haven't understood it.*
+
+## ✍️ Ideas and highlights
+
+*Literal quote in blockquote, my comment underneath. The comment is the point.*
+
+>
+
+**My take:**
+
+---
+
+>
+
+**My take:**
+
+## 🧠 What I'm taking away
+
+*Ideas that deserve to become a permanent note in `{{ dir_notas }}`. Link them here once you write them.*
+
+-
+
+## 🔗 This reminds me of
+
+*What this connects with, or clashes with, in what I already knew.*
+
+-
+{% endif %}

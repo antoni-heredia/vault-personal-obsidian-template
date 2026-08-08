@@ -1,0 +1,30 @@
+{% if es %}# --- Obsidian: estado local, no configuración ---
+{% else %}# --- Obsidian: local state, not configuration ---
+{% endif %}.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
+
+{% if es %}# --- Plugins: el código se descarga con {{ dir_meta }}/{{ dir_scripts }}/instalar-plugins ---
+# Se versionan los ajustes (data.json), no los binarios.
+{% else %}# --- Plugins: the code is fetched by {{ dir_meta }}/{{ dir_scripts }}/instalar-plugins ---
+# Settings (data.json) are versioned, the binaries are not.
+{% endif %}.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/manifest.json
+.obsidian/plugins/*/*.map
+.obsidian/plugins/*/obsidian_askpass.sh
+
+{% if es %}# --- Adjuntos pesados ---
+{% else %}# --- Heavy attachments ---
+{% endif %}{{ dir_meta }}/{{ dir_adjuntos }}/*
+!{{ dir_meta }}/{{ dir_adjuntos }}/.gitkeep
+{% if incluir_transcripciones %}
+{% if es %}# Audio: pesa mucho y se borra en cuanto la nota está hecha
+{% else %}# Audio: heavy, and deleted as soon as the note is written
+{% endif %}{{ dir_meta }}/{{ dir_grabaciones }}/*
+!{{ dir_meta }}/{{ dir_grabaciones }}/*.md
+{% endif %}
+# --- Sistema / OS ---
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,182 @@
+---
+tags:
+  - recurso
+  - flujo
+---
+{% if es %}
+# {{ n_guia_audio }}
+
+Cómo convertir una reunión o una nota de voz en una nota del vault sin que se pierda nada por el camino.
+
+## El flujo en tres pasos
+
+```
+🎙️ Grabar          →  {{ dir_meta }}/{{ dir_grabaciones }}/
+📝 Transcribir     →  {{ dir_meta }}/{{ dir_transcripciones }}/
+🧠 Generar nota    →  {{ dir_proyectos }}/ o {{ dir_diario }}/   (con {{ tpl_reunion }})
+```
+
+---
+
+## 1. Grabar
+
+### Qué graba cada cosa
+
+| Herramienta | Tu voz | Los demás | Sirve para |
+|---|---|---|---|
+| Grabador de Obsidian | ✅ | ❌ | Notas de voz, dictado |
+| Transcripción nativa de Teams/Meet/Zoom | ✅ | ✅ + nombres | Reuniones online |
+| OBS con dos pistas de audio | ✅ | ✅ mezclado | Reuniones online sin pasar por la nube |
+| Móvil sobre la mesa | ✅ | ✅ mezclado | Reuniones presenciales |
+
+> [!warning] El grabador de Obsidian no sirve para videollamadas
+> Usa la API del navegador (`getUserMedia`), que **solo tiene acceso al micrófono**. En una videollamada grabarías tu voz y silencio: los demás te llegan por los auriculares, y los auriculares no pasan por el micrófono. No es una limitación configurable del plugin.
+
+### Reuniones online
+
+**Opción A — la transcripción nativa de la plataforma. Es la que deberías usar.**
+
+Cada participante entra por su propio canal, así que **sabe quién dijo qué** — algo que ninguna transcripción sobre un audio mezclado puede darte. Además avisa a todos los asistentes automáticamente, que es lo que hay que hacer de todas formas. Descarga el resultado (mejor `.vtt` que `.docx`: es texto plano) a `{{ dir_meta }}/{{ dir_transcripciones }}`.
+
+Dos pegas reales: tu organización puede tenerlo desactivado por política, y la calidad con vocabulario técnico suele ser mediocre.
+
+**Opción B — grabar el audio del sistema con OBS.** Solo si la A no está disponible. Configuras dos fuentes de audio (*audio de escritorio* y *micrófono*) y grabas. Sale un archivo con todo mezclado: se transcribe bien, pero sin separar hablantes. Es más ceremonia de la que parece, así que móntalo el día que lo necesites, no "por si acaso".
+
+> [!important] Consentimiento
+> Avisa siempre antes de grabar, aunque legalmente puedas grabar una conversación en la que participas. Una frase al empezar basta, y evita el problema real, que no es el legal sino el de confianza.
+
+---
+
+## 2. Transcribir
+
+Si la transcripción viene de la plataforma, este paso ya está hecho: es texto.
+
+Para lo demás, un modelo Whisper local (`whisper.cpp`, `faster-whisper` o cualquier envoltorio de escritorio) hace el trabajo sin que el audio salga de la máquina.
+
+**Qué modelo usar:** empieza por el pequeño. Con audio limpio de un solo hablante, un modelo `small` suele dar el mismo texto que uno grande a varias veces la velocidad. La ventaja de los grandes aparece con ruido de fondo, acentos marcados, voces solapadas y vocabulario técnico. Con dos o tres audios reales tuyos sabrás cuál necesitas, y será mejor respuesta que cualquier tabla.
+
+> [!note] Anota aquí tu montaje
+> Cuando decidas herramienta y modelo, sustituye esta sección por el comando concreto que ejecutas. Es lo que se olvida entre una reunión y la siguiente.
+
+### Lo que Whisper no hace
+
+- **No separa hablantes.** Sale un bloque de texto continuo. Si necesitas saber quién habla, usa la transcripción nativa de la plataforma.
+- **Falla en nombres propios, siglas y cifras.** Por eso la transcripción es materia prima, no un acta.
+
+---
+
+## 3. Generar la nota
+
+Aquí es donde esto se vuelve útil de verdad. Con un agente abierto en el vault, basta con pedirlo:
+
+> Lee `{{ dir_meta }}/{{ dir_transcripciones }}/2026-01-15 Reunion cliente.md` y genera la nota de reunión siguiendo `{{ tpl_reunion }}`. Guárdala en `{{ dir_proyectos }}`.
+
+Las convenciones del vault están en `CLAUDE.md`, así que no hace falta explicar el formato cada vez.
+
+| Tipo de audio | Qué pedir |
+|---|---|
+| Reunión | Nota con `{{ tpl_reunion }}`: decisiones, acuerdos con responsable y fecha, temas abiertos |
+| Nota de voz con ideas | Destilar en una o varias notas de `{{ dir_notas }}`, una idea por nota |
+| Brainstorming | Agrupar por temas y sacar las tareas al [[{{ n_backlog }}]] |
+| Entrevista o clase | Nota de lectura con `{{ tpl_lectura }}`, con las citas literales que valgan |
+
+**Revisa siempre cifras, fechas y nombres** contra el audio antes de dar la nota por buena. Es donde falla la transcripción, y por tanto donde puede fallar la nota.
+
+---
+
+## Mantenimiento
+
+- Borra el audio de `{{ dir_meta }}/{{ dir_grabaciones }}` cuando la nota esté hecha.{% if en_la_nube %} El vault se sincroniza con la nube y el audio ocupa mucho: una hora en `m4a` son ~30 MB; en `wav`, más de 600 MB.{% endif %}
+- Las transcripciones sí merece la pena conservarlas: son texto, pesan nada, y la búsqueda global las encuentra.
+- Mantén el entorno de transcripción (modelos, librerías) **fuera del vault**: son gigas que no pintan nada aquí.
+
+← [[{{ dir_recursos }}/{{ n_recursos }}|{{ n_recursos }}]] · [[Home]]
+{% else %}
+# {{ n_guia_audio }}
+
+How to turn a meeting or a voice memo into a vault note without losing anything on the way.
+
+## The flow in three steps
+
+```
+🎙️ Record       →  {{ dir_meta }}/{{ dir_grabaciones }}/
+📝 Transcribe   →  {{ dir_meta }}/{{ dir_transcripciones }}/
+🧠 Write note   →  {{ dir_proyectos }}/ or {{ dir_diario }}/   (using {{ tpl_reunion }})
+```
+
+---
+
+## 1. Record
+
+### What each tool actually captures
+
+| Tool | Your voice | Everyone else | Good for |
+|---|---|---|---|
+| Obsidian's audio recorder | ✅ | ❌ | Voice memos, dictation |
+| Native Teams/Meet/Zoom transcription | ✅ | ✅ + names | Online meetings |
+| OBS with two audio sources | ✅ | ✅ mixed | Online meetings without the cloud |
+| Phone on the table | ✅ | ✅ mixed | In-person meetings |
+
+> [!warning] Obsidian's recorder is useless for video calls
+> It uses the browser API (`getUserMedia`), which **only has access to the microphone**. On a video call you'd record your voice and silence: everyone else arrives through your headphones, and headphones don't go through the mic. This is not a plugin setting you can change.
+
+### Online meetings
+
+**Option A — the platform's own transcription. This is the one you should use.**
+
+Each participant comes in on their own channel, so it **knows who said what** — something no transcription of a mixed-down recording can give you. It also notifies every attendee automatically, which you should be doing anyway. Download the result (prefer `.vtt` over `.docx`: it's plain text) into `{{ dir_meta }}/{{ dir_transcripciones }}`.
+
+Two real drawbacks: your organisation may have it disabled by policy, and quality on technical vocabulary tends to be mediocre.
+
+**Option B — capture system audio with OBS.** Only if A isn't available. Set up two audio sources (*desktop audio* and *microphone*) and record. You get one file with everything mixed: it transcribes fine, but without speaker separation. It's more ceremony than it looks, so set it up the day you need it, not "just in case".
+
+> [!important] Consent
+> Always say you're recording, even where you're legally allowed to record a conversation you're part of. One sentence at the start is enough, and it avoids the real problem, which isn't legal but a matter of trust.
+
+---
+
+## 2. Transcribe
+
+If the transcript came from the platform, this step is already done: it's text.
+
+For everything else, a local Whisper model (`whisper.cpp`, `faster-whisper` or any desktop wrapper) does the job without the audio leaving your machine.
+
+**Which model:** start with the small one. On clean single-speaker audio, a `small` model usually produces the same text as a large one at several times the speed. The advantage of large models shows up with background noise, strong accents, overlapping voices and technical vocabulary. Two or three of your own real recordings will answer this better than any table.
+
+> [!note] Write your own setup here
+> Once you settle on a tool and a model, replace this section with the exact command you run. That's the bit you forget between one meeting and the next.
+
+### What Whisper does not do
+
+- **It doesn't separate speakers.** You get one continuous block of text. If you need to know who's talking, use the platform's native transcription.
+- **It gets proper nouns, acronyms and figures wrong.** That's why a transcript is raw material, not minutes.
+
+---
+
+## 3. Write the note
+
+This is where it actually pays off. With an agent open in the vault, just ask:
+
+> Read `{{ dir_meta }}/{{ dir_transcripciones }}/2026-01-15 Client meeting.md` and write the meeting note following `{{ tpl_reunion }}`. Save it in `{{ dir_proyectos }}`.
+
+The vault's conventions live in `CLAUDE.md`, so you don't have to explain the format every time.
+
+| Kind of audio | What to ask for |
+|---|---|
+| Meeting | Note using `{{ tpl_reunion }}`: decisions, agreements with owner and date, open topics |
+| Voice memo with ideas | Distil into one or more notes in `{{ dir_notas }}`, one idea per note |
+| Brainstorm | Group by topic and push the tasks to [[{{ n_backlog }}]] |
+| Interview or lecture | Reading note using `{{ tpl_lectura }}`, keeping the quotes worth keeping |
+
+**Always check figures, dates and names** against the audio before calling the note done. That's where the transcript fails, and therefore where the note can fail.
+
+---
+
+## Maintenance
+
+- Delete the audio in `{{ dir_meta }}/{{ dir_grabaciones }}` once the note is written.{% if en_la_nube %} The vault syncs to the cloud and audio is heavy: one hour in `m4a` is ~30 MB; in `wav`, over 600 MB.{% endif %}
+- Transcripts are worth keeping: they're text, they weigh nothing, and global search finds them.
+- Keep the transcription environment (models, libraries) **outside the vault**: those are gigabytes that have no business here.
+
+← [[{{ dir_recursos }}/{{ n_recursos }}|{{ n_recursos }}]] · [[Home]]
+{% endif %}

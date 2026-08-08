@@ -1,0 +1,41 @@
+<%
+{% if es %}let weekName = await tp.system.prompt("Nombre del sprint (ej: {{ sprint_semana }})");
+if (!weekName) {
+  tR = "Cancelado";
+} else {
+  let year = weekName.substring(0, 4);
+  let yearPath = "{{ dir_sprints }}/" + year;
+  let weekPath = yearPath + "/" + weekName;
+
+  try {
+    if (!tp.app.vault.getAbstractFileByPath(yearPath)) {
+      await tp.app.vault.createFolder(yearPath);
+    }
+    if (!tp.app.vault.getAbstractFileByPath(weekPath)) {
+      await tp.app.vault.createFolder(weekPath);
+    }
+    tR = "✅ Carpetas creadas:\n" + weekPath + "\n\nAhora:\n1. Abre {{ tpl_sprint }} y crea " + weekName + ".md\n2. Abre {{ tpl_tablero }} y crea " + weekName + " {{ suf_tablero }}.md\n\nAmbos en la carpeta que se acaba de crear.";
+  } catch (error) {
+    tR = "❌ Error: " + error.message;
+  }
+}{% else %}let weekName = await tp.system.prompt("Sprint name (e.g. {{ sprint_semana }})");
+if (!weekName) {
+  tR = "Cancelled";
+} else {
+  let year = weekName.substring(0, 4);
+  let yearPath = "{{ dir_sprints }}/" + year;
+  let weekPath = yearPath + "/" + weekName;
+
+  try {
+    if (!tp.app.vault.getAbstractFileByPath(yearPath)) {
+      await tp.app.vault.createFolder(yearPath);
+    }
+    if (!tp.app.vault.getAbstractFileByPath(weekPath)) {
+      await tp.app.vault.createFolder(weekPath);
+    }
+    tR = "✅ Folders created:\n" + weekPath + "\n\nNow:\n1. Open {{ tpl_sprint }} and create " + weekName + ".md\n2. Open {{ tpl_tablero }} and create " + weekName + " {{ suf_tablero }}.md\n\nBoth inside the folder that was just created.";
+  } catch (error) {
+    tR = "❌ Error: " + error.message;
+  }
+}{% endif %}
+%>

@@ -1,0 +1,67 @@
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+{%- set V_TITULO_ES = '{{date:dddd, D [de] MMMM [de] YYYY}}' -%}
+{%- set V_TITULO_EN = '{{date:dddd, D MMMM YYYY}}' -%}
+---
+{% if es %}fecha: {{ V_FECHA }}
+tags:
+  - diario
+animo:{% else %}date: {{ V_FECHA }}
+tags:
+  - journal
+mood:{% endif %}
+---
+{% if es %}
+# {{ V_TITULO_ES }}
+
+## 🎯 Las tres de hoy
+
+Si solo saliera esto adelante, el día habría valido la pena. Sácalas del tablero del [[{{ dir_sprints }}/{{ n_sprints }}|sprint]] en curso, no de la nada.
+
+- [ ]
+- [ ]
+- [ ]
+
+## 📥 Capturas
+
+*Todo lo que surja: ideas, enlaces, cosas que hacer, gente a la que escribir. Sin filtrar. Ya se procesa luego.*
+
+-
+
+## 📝 Bitácora
+
+*Qué ha pasado, qué he decidido, con quién he hablado.*
+
+## 🌙 Cierre del día
+
+- **Ha salido bien:**
+- **Se ha atascado:**
+- **Agradezco:**
+- **Mañana lo primero:**
+{% else %}
+# {{ V_TITULO_EN }}
+
+## 🎯 Today's three
+
+If only these got done, the day would have been worth it. Pull them from the current [[{{ dir_sprints }}/{{ n_sprints }}|sprint]] board, not out of thin air.
+
+- [ ]
+- [ ]
+- [ ]
+
+## 📥 Captures
+
+*Whatever comes up: ideas, links, things to do, people to write to. Unfiltered. Processing happens later.*
+
+-
+
+## 📝 Log
+
+*What happened, what I decided, who I talked to.*
+
+## 🌙 End of day
+
+- **Went well:**
+- **Got stuck:**
+- **Grateful for:**
+- **First thing tomorrow:**
+{% endif %}

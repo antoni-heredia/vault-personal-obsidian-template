@@ -1,0 +1,164 @@
+---
+tags:
+  - sprint
+{% if es %}estado: activo
+inicio: {{ sprint_inicio }}
+fin: {{ sprint_fin }}
+objetivo:
+capacidad_horas:
+comprometido:
+completado:{% else %}status: active
+start: {{ sprint_inicio }}
+end: {{ sprint_fin }}
+goal:
+capacity_hours:
+committed:
+completed:{% endif %}
+---
+
+# Sprint {{ sprint_semana }}
+{% if es %}
+**Del {{ sprint_inicio }} al {{ sprint_fin }}** · Tablero: [[{{ sprint_semana }} {{ suf_tablero }}]]
+
+> [!tip] Primer sprint
+> Este es el sprint de rodaje. No intentes acertar con la capacidad: apunta lo que creías que cabía y lo que cupo de verdad. La diferencia entre esas dos cifras es lo único que te interesa del primer sprint.
+
+## 🎯 Objetivo del sprint
+
+*Una frase, en términos de resultado. Si todo lo demás fallara pero esto saliera, el sprint habría valido la pena.*
+
+>
+
+## 📦 Compromiso
+
+*No se escribe a mano: las tareas viven en el tablero y esto las lee. Al planificar, arrastra desde el Backlog y anota abajo las cifras de la decisión.*
+
+**Pendiente:**
+
+```tasks
+not done
+path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+sort by priority
+short mode
+```
+
+**Capacidad estimada:** __ h libres en dos semanas → comprometo __ h
+
+## 🚧 Impedimentos
+
+*Qué te frenó, y qué entró a mitad de sprint saltándose la regla. Esto es la materia prima de la retro: sin esto, la retro es pura opinión.*
+
+| Fecha | Qué pasó | Qué costó |
+|---|---|---|
+|  |  |  |
+
+## 📊 Cierre
+
+*Lo que salió, tal cual lo registró el tablero:*
+
+```tasks
+done
+path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+short mode
+```
+
+- **Comprometido:** __ tareas *(la cifra que decidiste el primer lunes, no la de ahora)*
+- **Completado:** __ tareas
+- **Objetivo del sprint:** ¿conseguido?
+- **Se quedó fuera:** *(al Backlog, no al siguiente sprint por inercia — vuelve a decidir)*
+
+## 🪞 Retrospectiva
+
+**¿Qué funcionó?** *(para repetirlo a propósito, no por suerte)*
+
+-
+
+**¿Qué no funcionó?**
+
+-
+
+**Un solo cambio para el próximo sprint:**
+
+*Uno. Si cambias cinco cosas a la vez no sabrás cuál funcionó.*
+
+>
+
+## 🔗 Enlaces
+
+- [[{{ sprint_semana }} {{ suf_tablero }}|Tablero de este sprint]] — donde viven las tareas
+- [[{{ dir_sprints }}/{{ n_sprints }}|{{ n_sprints }}]] · [[{{ n_backlog }}]] — sistema y piscina de trabajo
+- Sprint anterior: —
+- Sprint siguiente: [[ ]]
+{% else %}
+**From {{ sprint_inicio }} to {{ sprint_fin }}** · Board: [[{{ sprint_semana }} {{ suf_tablero }}]]
+
+> [!tip] First sprint
+> This is the shakedown sprint. Don't try to get capacity right: write down what you thought would fit and what actually fitted. The gap between those two numbers is the only thing the first sprint is good for.
+
+## 🎯 Sprint goal
+
+*One sentence, in terms of outcome. If everything else failed but this landed, the sprint would still have been worth it.*
+
+>
+
+## 📦 Commitment
+
+*Not written by hand: the tasks live on the board and this reads them. When planning, drag from the Backlog and record the numbers of your decision below.*
+
+**Outstanding:**
+
+```tasks
+not done
+path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+sort by priority
+short mode
+```
+
+**Estimated capacity:** __ free hours over two weeks → committing __ h
+
+## 🚧 Impediments
+
+*What slowed you down, and what jumped in mid-sprint breaking the rule. This is the raw material of the retro: without it, the retro is pure opinion.*
+
+| Date | What happened | What it cost |
+|---|---|---|
+|  |  |  |
+
+## 📊 Close
+
+*What shipped, exactly as the board recorded it:*
+
+```tasks
+done
+path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+short mode
+```
+
+- **Committed:** __ tasks *(the number you decided on the first Monday, not today's)*
+- **Completed:** __ tasks
+- **Sprint goal:** achieved?
+- **Left out:** *(to the Backlog, not to the next sprint out of inertia — decide again)*
+
+## 🪞 Retrospective
+
+**What worked?** *(so you can repeat it on purpose, not by luck)*
+
+-
+
+**What didn't?**
+
+-
+
+**One single change for the next sprint:**
+
+*One. If you change five things at once you won't know which one worked.*
+
+>
+
+## 🔗 Links
+
+- [[{{ sprint_semana }} {{ suf_tablero }}|This sprint's board]] — where the tasks live
+- [[{{ dir_sprints }}/{{ n_sprints }}|{{ n_sprints }}]] · [[{{ n_backlog }}]] — the system and the work pool
+- Previous sprint: —
+- Next sprint: [[ ]]
+{% endif %}

@@ -1,0 +1,58 @@
+{%- set V_TITULO = '{{title}}' -%}
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+---
+{% if es %}tags:
+  - nota
+creada: {{ V_FECHA }}{% else %}tags:
+  - note
+created: {{ V_FECHA }}{% endif %}
+---
+
+# {{ V_TITULO }}
+{% if es %}
+*El título debería ser una afirmación, no un tema. "El interés compuesto premia el tiempo, no la cantidad" en vez de "Interés compuesto".*
+
+## La idea
+
+*Un párrafo, con mis palabras, entendible dentro de cinco años sin contexto adicional. Si necesito más de un párrafo, probablemente son dos notas.*
+
+## Por qué me importa
+
+*Qué cambia esto en cómo pienso o actúo.*
+
+## Conexiones
+
+*Mínimo dos. En cada una, una frase explicando por qué la enlazo — el "porque" es lo que hace útil el enlace.*
+
+- [[ ]] — porque
+- [[ ]] — porque
+
+## Fuente
+
+*De dónde salió: nota de lectura, conversación, idea propia.*
+
+-
+{% else %}
+*The title should be a claim, not a topic. "Compound interest rewards time, not amount" instead of "Compound interest".*
+
+## The idea
+
+*One paragraph, in my own words, understandable five years from now with no extra context. If it needs more than one paragraph, it's probably two notes.*
+
+## Why it matters to me
+
+*What this changes in how I think or act.*
+
+## Connections
+
+*At least two. For each one, a sentence explaining why I link it — the "because" is what makes the link useful.*
+
+- [[ ]] — because
+- [[ ]] — because
+
+## Source
+
+*Where it came from: a reading note, a conversation, my own idea.*
+
+-
+{% endif %}

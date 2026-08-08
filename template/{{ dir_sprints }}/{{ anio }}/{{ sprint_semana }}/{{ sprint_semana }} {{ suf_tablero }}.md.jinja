@@ -1,0 +1,56 @@
+---
+
+kanban-plugin: board
+
+---
+{% if es %}
+## 📋 Comprometido
+
+- [ ] Verbo + resultado [[Proyecto de origen]] 📅 {{ sprint_fin }} ⏫
+      Shift+Enter dentro de la tarjeta para el contexto y el "hecho cuando".
+- [ ] Solo lo que cabe de verdad.
+
+
+## 🔨 En curso
+
+- [ ] Máximo dos tarjetas aquí a la vez. En serio: dos.
+
+
+## 🚧 Bloqueado
+
+- [ ] Con una línea diciendo por qué y qué lo desbloquearía. Si lleva días aquí, sácalo del sprint.
+
+
+## ✅ Hecho
+
+**Complete**
+{% else %}
+## 📋 Committed
+
+- [ ] Verb + outcome [[Originating project]] 📅 {{ sprint_fin }} ⏫
+      Shift+Enter inside the card for context and the "done when".
+- [ ] Only what actually fits.
+
+
+## 🔨 In progress
+
+- [ ] Two cards here at most, at any time. Seriously: two.
+
+
+## 🚧 Blocked
+
+- [ ] With one line on why, and what would unblock it. If it's been here for days, pull it out of the sprint.
+
+
+## ✅ Done
+
+**Complete**
+{% endif %}
+
+
+
+%% kanban:settings
+```
+{"kanban-plugin":"board","show-checkboxes":true,"date-format":"YYYY-MM-DD","date-display-format":"D MMM","link-date-to-daily-note":true,"show-relative-date":true,"new-line-trigger":"shift-enter","lane-width":320,"show-add-list":true,"archive-with-date":true}
+```
+%%

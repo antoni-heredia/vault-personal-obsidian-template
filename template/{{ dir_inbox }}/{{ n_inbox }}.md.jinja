@@ -1,0 +1,59 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 📥 Inbox
+
+Zona de aterrizaje. Aquí se captura sin pensar dónde va: enlaces, ideas sueltas, recortes, pendientes.
+
+**Regla:** esta carpeta se vacía en la revisión semanal. Si algo lleva más de dos semanas aquí, probablemente no importaba.
+
+## Al procesar, cada nota acaba en uno de estos sitios
+
+- ¿Tiene fecha de fin y un resultado concreto? → `{{ dir_proyectos }}`
+- ¿Es una responsabilidad continua sin fecha de fin? → `{{ dir_areas }}`
+- ¿Es material de referencia sobre un tema? → `{{ dir_recursos }}`
+- ¿Es una idea propia que quiero desarrollar? → `{{ dir_notas }}`
+- ¿Ya no aplica? → `{{ dir_archivo }}` (o borrar, si no aporta nada)
+
+## Sin procesar
+
+```dataview
+LIST
+FROM "{{ dir_inbox }}"
+WHERE file.name != "{{ n_inbox }}"
+SORT file.ctime DESC
+```
+
+*(Requiere el plugin Dataview.)*
+
+← [[Home]]
+{% else %}
+# 📥 Inbox
+
+Landing zone. You capture here without thinking about where it goes: links, loose ideas, clippings, to-dos.
+
+**Rule:** this folder is emptied during the weekly review. If something has been sitting here for more than two weeks, it probably didn't matter.
+
+## When processing, every note ends up in one of these
+
+- Does it have an end date and a concrete outcome? → `{{ dir_proyectos }}`
+- Is it an ongoing responsibility with no end date? → `{{ dir_areas }}`
+- Is it reference material on a topic? → `{{ dir_recursos }}`
+- Is it an idea of yours you want to develop? → `{{ dir_notas }}`
+- No longer relevant? → `{{ dir_archivo }}` (or delete it, if it adds nothing)
+
+## Unprocessed
+
+```dataview
+LIST
+FROM "{{ dir_inbox }}"
+WHERE file.name != "{{ n_inbox }}"
+SORT file.ctime DESC
+```
+
+*(Requires the Dataview plugin.)*
+
+← [[Home]]
+{% endif %}

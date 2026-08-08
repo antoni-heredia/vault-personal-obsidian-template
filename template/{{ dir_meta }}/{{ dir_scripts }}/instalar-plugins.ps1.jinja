@@ -1,0 +1,148 @@
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+{% if es %}    Descarga los plugins de la comunidad declarados en .obsidian/community-plugins.json.
+.DESCRIPTION
+    El vault versiona la configuración de los plugins (data.json), no su código.
+    Este script resuelve cada id contra el registro oficial de Obsidian y baja
+    manifest.json, main.js y styles.css de la última release estable de GitHub.
+
+    Los data.json existentes NO se tocan.
+{% else %}    Downloads the community plugins declared in .obsidian/community-plugins.json.
+.DESCRIPTION
+    The vault versions plugin configuration (data.json), not plugin code. This
+    script resolves each id against the official Obsidian registry and pulls
+    manifest.json, main.js and styles.css from the latest stable GitHub release.
+
+    Existing data.json files are NOT touched.
+{% endif %}
+.PARAMETER Force
+{% if es %}    Vuelve a descargar aunque el plugin ya esté instalado.
+{% else %}    Re-download even if the plugin is already installed.
+{% endif %}
+.PARAMETER IncludePrerelease
+{% if es %}    Acepta también alphas, betas y release candidates.
+{% else %}    Also accept alphas, betas and release candidates.
+{% endif %}#>
+[CmdletBinding()]
+param(
+    [switch]$Force,
+    [switch]$IncludePrerelease
+)
+
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$vaultRoot = (Resolve-Path (Join-Path $scriptDir '..\..')).Path
+$pluginsDir = Join-Path $vaultRoot '.obsidian\plugins'
+$listFile = Join-Path $vaultRoot '.obsidian\community-plugins.json'
+
+$headers = @{ 'User-Agent' = 'obsidian-vault-template' }
+$registryUrl = 'https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-plugins.json'
+$prereleasePattern = 'alpha|beta|rc\d|canary|insider|preview'
+
+Write-Host "Vault: $vaultRoot" -ForegroundColor DarkGray
+
+if (-not (Test-Path $listFile)) {
+{% if es %}    throw "No se encuentra $listFile. ¿Seguro que este script está en <vault>/{{ dir_meta }}/{{ dir_scripts }}?"
+{% else %}    throw "Cannot find $listFile. Is this script inside <vault>/{{ dir_meta }}/{{ dir_scripts }}?"
+{% endif %}}
+
+$wanted = Get-Content $listFile -Raw -Encoding UTF8 | ConvertFrom-Json
+if (-not $wanted -or @($wanted).Count -eq 0) {
+{% if es %}    Write-Host "No hay plugins declarados. Nada que hacer." -ForegroundColor Yellow
+{% else %}    Write-Host "No plugins declared. Nothing to do." -ForegroundColor Yellow
+{% endif %}    return
+}
+
+{% if es %}Write-Host "Descargando el registro de plugins de Obsidian..." -ForegroundColor DarkGray
+{% else %}Write-Host "Fetching the Obsidian plugin registry..." -ForegroundColor DarkGray
+{% endif %}$repoById = @{}
+foreach ($entry in (Invoke-RestMethod -Uri $registryUrl -UseBasicParsing)) {
+    $repoById[$entry.id] = $entry.repo
+}
+
+function Select-Release {
+    param($Releases)
+
+    $usable = @($Releases | Where-Object {
+        -not $_.draft -and (@($_.assets | ForEach-Object { $_.name }) -contains 'main.js')
+    })
+
+    if (-not $IncludePrerelease) {
+        $stable = @($usable | Where-Object {
+            -not $_.prerelease -and $_.tag_name -notmatch $prereleasePattern
+        })
+        if ($stable.Count -gt 0) { return $stable[0] }
+    }
+
+    if ($usable.Count -gt 0) { return $usable[0] }
+    return $null
+}
+
+$installed = 0
+$skipped = 0
+$failed = @()
+
+foreach ($id in $wanted) {
+    $target = Join-Path $pluginsDir $id
+
+    if ((Test-Path (Join-Path $target 'main.js')) -and -not $Force) {
+{% if es %}        Write-Host ("  = {0} (ya instalado)" -f $id) -ForegroundColor DarkGray
+{% else %}        Write-Host ("  = {0} (already installed)" -f $id) -ForegroundColor DarkGray
+{% endif %}        $skipped++
+        continue
+    }
+
+    $repo = $repoById[$id]
+    if (-not $repo) {
+{% if es %}        Write-Host ("  ! {0}: no esta en el registro oficial. Instalalo a mano desde Obsidian." -f $id) -ForegroundColor Yellow
+{% else %}        Write-Host ("  ! {0}: not in the official registry. Install it by hand from Obsidian." -f $id) -ForegroundColor Yellow
+{% endif %}        $failed += $id
+        continue
+    }
+
+    try {
+        $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=30" `
+            -Headers $headers -UseBasicParsing
+        $release = Select-Release -Releases $releases
+
+        if (-not $release) {
+{% if es %}            throw "ninguna release publica main.js"
+{% else %}            throw "no release publishes main.js"
+{% endif %}        }
+
+        New-Item -ItemType Directory -Force -Path $target | Out-Null
+
+        foreach ($name in @('manifest.json', 'main.js', 'styles.css')) {
+            $asset = $release.assets | Where-Object { $_.name -eq $name } | Select-Object -First 1
+            if (-not $asset) { continue }
+            Invoke-WebRequest -Uri $asset.browser_download_url -OutFile (Join-Path $target $name) -UseBasicParsing
+        }
+
+        Write-Host ("  + {0} {1}" -f $id, $release.tag_name) -ForegroundColor Green
+        $installed++
+    }
+    catch {
+        Write-Host ("  x {0}: {1}" -f $id, $_.Exception.Message) -ForegroundColor Red
+        $failed += $id
+    }
+}
+
+Write-Host ""
+{% if es %}Write-Host ("Instalados: {0} | Ya estaban: {1} | Fallidos: {2}" -f $installed, $skipped, $failed.Count)
+if ($failed.Count -gt 0) {
+    Write-Host ("Revisa a mano: {0}" -f ($failed -join ', ')) -ForegroundColor Yellow
+    Write-Host "Si el error es 403, es el limite de la API de GitHub sin autenticar (60/hora). Espera un rato." -ForegroundColor DarkGray
+}
+Write-Host ""
+Write-Host "Ahora abre el vault en Obsidian. Si ya estaba abierto: Ctrl+P -> Reload app without saving." -ForegroundColor Cyan
+{% else %}Write-Host ("Installed: {0} | Already there: {1} | Failed: {2}" -f $installed, $skipped, $failed.Count)
+if ($failed.Count -gt 0) {
+    Write-Host ("Check by hand: {0}" -f ($failed -join ', ')) -ForegroundColor Yellow
+    Write-Host "If the error is 403, that's GitHub's unauthenticated API limit (60/hour). Wait a while." -ForegroundColor DarkGray
+}
+Write-Host ""
+Write-Host "Now open the vault in Obsidian. If it was already open: Ctrl+P -> Reload app without saving." -ForegroundColor Cyan
+{% endif %}

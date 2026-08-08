@@ -1,0 +1,119 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 🧭 Primeros pasos
+
+Este vault se generó a partir de una plantilla de [Copier](https://copier.readthedocs.io). Esto es lo que queda por hacer.
+
+## 1. Instalar los plugins
+
+El vault trae la **configuración** de los plugins, pero no su código: son unos 10 MB de JavaScript que no tiene sentido versionar. El script los descarga de las releases oficiales de GitHub.
+
+```
+{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.ps1     ← Windows
+{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.sh      ← macOS y Linux
+```
+
+Ciérralo todo, ejecútalo, y luego abre Obsidian. Si Obsidian ya estaba abierto, `Ctrl+P` → *Reload app without saving*.
+
+## 2. Confiar en el vault
+
+La primera vez, Obsidian pregunta si confías en los plugins de la comunidad. Di que sí (los has descargado tú en el paso anterior).
+
+## 3. Comprobar que funciona
+
+| Señal | Qué significa |
+|---|---|
+| Las carpetas tienen icono (📥 🎯 🌱…) | Iconize está activo |
+| [[{{ dir_sprints }}/{{ n_backlog }}|{{ n_backlog }}]] se ve como un tablero, no como texto | Kanban está activo |
+| Los bloques ```dataview de las notas índice muestran listas | Dataview está activo |
+| En la nota del sprint, la sección *Compromiso* lista tareas del tablero | Tasks está activo |
+
+Si algo sale como texto plano, ese plugin no está instalado o no está habilitado en *Ajustes → Plugins de la comunidad*.
+
+## 4. Empezar a usarlo
+
+1. Lee [[Home]]: explica el sistema entero en dos minutos.
+2. Crea tu primera área en `{{ dir_areas }}` con `{{ tpl_area }}`.
+3. Crea tu primer proyecto en `{{ dir_proyectos }}` con `{{ tpl_proyecto }}`.
+4. Abre [[{{ sprint_semana }}|el sprint {{ sprint_semana }}]], escribe el objetivo y arrastra dos o tres tarjetas al tablero.
+
+**Lo más importante del principio:** compromete menos de lo que crees que cabe. La primera vez todo el mundo se pasa.
+
+## 5. Borrar esta nota
+
+Cuando ya no la necesites. También puedes borrar las tarjetas de ejemplo del tablero y del Backlog.
+
+---
+
+## Volver a generar o actualizar
+
+Si el repositorio de la plantilla cambia, puedes traerte los cambios sin perder tus notas:
+
+```
+copier update
+```
+
+Las respuestas que diste al generar están en `.copier-answers.yml`.
+
+← [[Home]]
+{% else %}
+# 🧭 Getting started
+
+This vault was generated from a [Copier](https://copier.readthedocs.io) template. Here's what's left to do.
+
+## 1. Install the plugins
+
+The vault ships the plugins' **configuration**, but not their code: that's about 10 MB of JavaScript there's no point versioning. The script downloads them from the official GitHub releases.
+
+```
+{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.ps1     ← Windows
+{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.sh      ← macOS and Linux
+```
+
+Close everything, run it, then open Obsidian. If Obsidian was already open, `Ctrl+P` → *Reload app without saving*.
+
+## 2. Trust the vault
+
+The first time, Obsidian asks whether you trust the community plugins. Say yes (you downloaded them yourself in the previous step).
+
+## 3. Check that it works
+
+| Sign | What it means |
+|---|---|
+| Folders have icons (📥 🎯 🌱…) | Iconize is active |
+| [[{{ dir_sprints }}/{{ n_backlog }}|{{ n_backlog }}]] renders as a board, not as text | Kanban is active |
+| The ```dataview blocks in the index notes show lists | Dataview is active |
+| In the sprint note, the *Commitment* section lists tasks from the board | Tasks is active |
+
+If something renders as plain text, that plugin isn't installed or isn't enabled under *Settings → Community plugins*.
+
+## 4. Start using it
+
+1. Read [[Home]]: it explains the whole system in two minutes.
+2. Create your first area in `{{ dir_areas }}` with `{{ tpl_area }}`.
+3. Create your first project in `{{ dir_proyectos }}` with `{{ tpl_proyecto }}`.
+4. Open [[{{ sprint_semana }}|sprint {{ sprint_semana }}]], write the goal and drag two or three cards onto the board.
+
+**The most important thing early on:** commit to less than you think fits. Everyone overshoots the first time.
+
+## 5. Delete this note
+
+Once you no longer need it. You can also delete the example cards from the board and the Backlog.
+
+---
+
+## Regenerating or updating
+
+If the template repository changes, you can pull the changes in without losing your notes:
+
+```
+copier update
+```
+
+The answers you gave when generating are stored in `.copier-answers.yml`.
+
+← [[Home]]
+{% endif %}

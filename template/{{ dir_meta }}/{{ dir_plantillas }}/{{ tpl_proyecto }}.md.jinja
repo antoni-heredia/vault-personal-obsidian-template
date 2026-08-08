@@ -1,0 +1,100 @@
+{%- set V_TITULO = '{{title}}' -%}
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+---
+{% if es %}tags:
+  - proyecto
+estado: activo
+inicio: {{ V_FECHA }}
+deadline:
+area:{% else %}tags:
+  - project
+status: active
+start: {{ V_FECHA }}
+deadline:
+area:{% endif %}
+---
+
+# {{ V_TITULO }}
+{% if es %}
+## 🎯 Resultado
+
+*Una frase. ¿Cómo sabré que está terminado? Tiene que ser verificable: alguien de fuera debería poder decir "sí, está hecho".*
+
+## 🤔 Por qué
+
+*Qué me llevó a esto y qué cambia cuando esté hecho. Se olvida a las tres semanas y es lo que sostiene el proyecto cuando se hace cuesta arriba.*
+
+## ✅ Siguientes pasos
+
+- [ ]
+- [ ]
+
+## 📌 Hitos
+
+| Fecha | Hito | Estado |
+|---|---|---|
+|  |  |  |
+
+## 📓 Registro
+
+*Decisiones, obstáculos, cambios de rumbo. Con fecha.*
+
+### {{ V_FECHA }}
+-
+
+## 🔗 Relacionado
+
+- Área:
+- Recursos:
+- Notas:
+
+---
+
+**Al terminar:** cambia `estado` a `terminado` o `abandonado`, escribe abajo qué aprendiste, y mueve la nota a `{{ dir_archivo }}`.
+
+## 🪞 Retrospectiva
+
+- **Qué funcionó:**
+- **Qué haría distinto:**
+{% else %}
+## 🎯 Outcome
+
+*One sentence. How will I know it's finished? It has to be verifiable: an outsider should be able to say "yes, that's done".*
+
+## 🤔 Why
+
+*What led me here and what changes once it's done. You forget this within three weeks, and it's what carries the project when it gets hard.*
+
+## ✅ Next steps
+
+- [ ]
+- [ ]
+
+## 📌 Milestones
+
+| Date | Milestone | Status |
+|---|---|---|
+|  |  |  |
+
+## 📓 Log
+
+*Decisions, obstacles, changes of direction. With dates.*
+
+### {{ V_FECHA }}
+-
+
+## 🔗 Related
+
+- Area:
+- Resources:
+- Notes:
+
+---
+
+**When it's over:** set `status` to `finished` or `abandoned`, write below what you learned, and move the note to `{{ dir_archivo }}`.
+
+## 🪞 Retrospective
+
+- **What worked:**
+- **What I'd do differently:**
+{% endif %}

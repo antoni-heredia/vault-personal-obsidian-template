@@ -1,0 +1,67 @@
+---
+tags:
+  - moc
+---
+{% if es %}
+# 🌱 Áreas
+
+Un área es una responsabilidad **continua**, sin fecha de fin, donde mantienes un estándar a lo largo del tiempo.
+
+Ejemplos típicos (crea solo las que uses de verdad):
+
+- 💪 Salud
+- 💰 Finanzas
+- 💼 Trabajo / Carrera
+- 🏡 Hogar
+- 👨‍👩‍👧 Familia y amigos
+- 🎓 Aprendizaje
+- 🎨 Aficiones
+
+La diferencia con un proyecto: *"correr una maratón"* es un proyecto; *"estar en forma"* es un área.
+
+Cada área es una nota creada con `{{ tpl_area }}`, y desde ella enlazas sus proyectos y recursos.
+
+## Mis áreas
+
+```dataview
+LIST
+FROM "{{ dir_areas }}"
+WHERE file.name != "{{ n_areas }}"
+SORT file.name ASC
+```
+
+*(Requiere el plugin Dataview.)*
+
+← [[Home]]
+{% else %}
+# 🌱 Areas
+
+An area is an **ongoing** responsibility, with no end date, where you hold a standard over time.
+
+Typical examples (only create the ones you actually use):
+
+- 💪 Health
+- 💰 Finances
+- 💼 Work / Career
+- 🏡 Home
+- 👨‍👩‍👧 Family and friends
+- 🎓 Learning
+- 🎨 Hobbies
+
+The difference from a project: *"run a marathon"* is a project; *"be fit"* is an area.
+
+Each area is a note created from `{{ tpl_area }}`, and from it you link its projects and resources.
+
+## My areas
+
+```dataview
+LIST
+FROM "{{ dir_areas }}"
+WHERE file.name != "{{ n_areas }}"
+SORT file.name ASC
+```
+
+*(Requires the Dataview plugin.)*
+
+← [[Home]]
+{% endif %}

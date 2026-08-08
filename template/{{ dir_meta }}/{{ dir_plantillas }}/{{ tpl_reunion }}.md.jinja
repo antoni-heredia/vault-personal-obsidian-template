@@ -1,0 +1,85 @@
+{%- set V_TITULO = '{{title}}' -%}
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+{%- set V_HORA = '{{time:HH:mm}}' -%}
+---
+{% if es %}tags:
+  - reunion
+fecha: {{ V_FECHA }}
+asistentes:
+proyecto:
+transcripcion:{% else %}tags:
+  - meeting
+date: {{ V_FECHA }}
+attendees:
+project:
+transcript:{% endif %}
+---
+
+# {{ V_TITULO }}
+{% if es %}
+**Fecha:** {{ V_FECHA }} · {{ V_HORA }}
+**Asistentes:**
+**Objetivo:**
+{% if incluir_transcripciones %}**Transcripción:** [[ ]] *(si la hay — ver [[{{ dir_recursos }}/{{ n_guia_audio }}|el flujo]])*
+{% endif %}
+## 📋 Temas
+
+-
+
+## 📝 Notas
+
+## ✅ Decisiones
+
+*Qué se decidió, no qué se discutió. Es lo único que alguien releerá.*
+
+-
+
+## ➡️ Acuerdos
+
+| Qué | Quién | Para cuándo |
+|---|---|---|
+|  |  |  |
+
+## ❓ Queda abierto
+
+-
+
+## ⚠️ Por verificar
+
+*Nombres, cifras o fechas que vienen de una transcripción automática y no están confirmados. Bórralo si la nota la escribiste a mano.*
+
+-
+{% else %}
+**Date:** {{ V_FECHA }} · {{ V_HORA }}
+**Attendees:**
+**Purpose:**
+{% if incluir_transcripciones %}**Transcript:** [[ ]] *(if there is one — see [[{{ dir_recursos }}/{{ n_guia_audio }}|the workflow]])*
+{% endif %}
+## 📋 Topics
+
+-
+
+## 📝 Notes
+
+## ✅ Decisions
+
+*What was decided, not what was discussed. It's the only part anyone rereads.*
+
+-
+
+## ➡️ Agreements
+
+| What | Who | By when |
+|---|---|---|
+|  |  |  |
+
+## ❓ Still open
+
+-
+
+## ⚠️ To verify
+
+*Names, figures or dates coming from an automatic transcript and not confirmed. Delete this section if you wrote the note by hand.*
+
+-
+{% endif %}

@@ -1,0 +1,159 @@
+#!/usr/bin/env bash
+#
+{% if es %}# Descarga los plugins de la comunidad declarados en .obsidian/community-plugins.json.
+#
+# El vault versiona la configuración de los plugins (data.json), no su código.
+# Este script resuelve cada id contra el registro oficial de Obsidian y baja
+# manifest.json, main.js y styles.css de la última release estable de GitHub.
+#
+# Los data.json existentes NO se tocan.
+#
+# Uso:  bash instalar-plugins.sh [--force] [--prerelease]
+{% else %}# Downloads the community plugins declared in .obsidian/community-plugins.json.
+#
+# The vault versions plugin configuration (data.json), not plugin code. This
+# script resolves each id against the official Obsidian registry and pulls
+# manifest.json, main.js and styles.css from the latest stable GitHub release.
+#
+# Existing data.json files are NOT touched.
+#
+# Usage:  bash instalar-plugins.sh [--force] [--prerelease]
+{% endif %}
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VAULT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+
+FORCE=0
+PRERELEASE=0
+for arg in "$@"; do
+  case "$arg" in
+    --force) FORCE=1 ;;
+    --prerelease) PRERELEASE=1 ;;
+    *)
+{% if es %}      echo "Opción desconocida: $arg" >&2
+{% else %}      echo "Unknown option: $arg" >&2
+{% endif %}      exit 2
+      ;;
+  esac
+done
+
+if ! command -v python3 >/dev/null 2>&1; then
+{% if es %}  echo "Falta 'python3'. Instálalo y vuelve a intentarlo." >&2
+{% else %}  echo "Missing 'python3'. Install it and try again." >&2
+{% endif %}  exit 1
+fi
+
+echo "Vault: $VAULT_ROOT"
+
+VAULT_ROOT="$VAULT_ROOT" FORCE="$FORCE" PRERELEASE="$PRERELEASE" python3 - <<'PYTHON'
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+VAULT = os.environ["VAULT_ROOT"]
+FORCE = os.environ["FORCE"] == "1"
+PRERELEASE = os.environ["PRERELEASE"] == "1"
+
+LIST_FILE = os.path.join(VAULT, ".obsidian", "community-plugins.json")
+PLUGINS_DIR = os.path.join(VAULT, ".obsidian", "plugins")
+REGISTRY = "https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-plugins.json"
+PRERELEASE_RE = re.compile(r"alpha|beta|rc\d|canary|insider|preview", re.IGNORECASE)
+UA = "obsidian-vault-template"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read()
+
+
+def pick_release(releases):
+    usable = [
+        r for r in releases
+        if not r.get("draft")
+        and any(a["name"] == "main.js" for a in r.get("assets", []))
+    ]
+    if not PRERELEASE:
+        stable = [
+            r for r in usable
+            if not r.get("prerelease") and not PRERELEASE_RE.search(r.get("tag_name", ""))
+        ]
+        if stable:
+            return stable[0]
+    return usable[0] if usable else None
+
+
+if not os.path.exists(LIST_FILE):
+{% if es %}    sys.exit("No se encuentra %s. Este script debe vivir en <vault>/{{ dir_meta }}/{{ dir_scripts }}." % LIST_FILE)
+{% else %}    sys.exit("Cannot find %s. This script must live in <vault>/{{ dir_meta }}/{{ dir_scripts }}." % LIST_FILE)
+{% endif %}
+with open(LIST_FILE, encoding="utf-8") as fh:
+    wanted = json.load(fh)
+
+if not wanted:
+{% if es %}    print("No hay plugins declarados. Nada que hacer.")
+{% else %}    print("No plugins declared. Nothing to do.")
+{% endif %}    raise SystemExit(0)
+
+{% if es %}print("Descargando el registro de plugins de Obsidian...")
+{% else %}print("Fetching the Obsidian plugin registry...")
+{% endif %}repo_by_id = {e["id"]: e["repo"] for e in json.loads(fetch(REGISTRY))}
+
+installed = skipped = 0
+failed = []
+
+for plugin_id in wanted:
+    target = os.path.join(PLUGINS_DIR, plugin_id)
+
+    if os.path.exists(os.path.join(target, "main.js")) and not FORCE:
+{% if es %}        print("  = %s (ya instalado)" % plugin_id)
+{% else %}        print("  = %s (already installed)" % plugin_id)
+{% endif %}        skipped += 1
+        continue
+
+    repo = repo_by_id.get(plugin_id)
+    if not repo:
+{% if es %}        print("  ! %s: no está en el registro oficial. Instálalo a mano desde Obsidian." % plugin_id)
+{% else %}        print("  ! %s: not in the official registry. Install it by hand from Obsidian." % plugin_id)
+{% endif %}        failed.append(plugin_id)
+        continue
+
+    try:
+        releases = json.loads(fetch("https://api.github.com/repos/%s/releases?per_page=30" % repo))
+        release = pick_release(releases)
+
+        if release is None:
+{% if es %}            raise RuntimeError("ninguna release publica main.js")
+{% else %}            raise RuntimeError("no release publishes main.js")
+{% endif %}
+        assets = {a["name"]: a["browser_download_url"] for a in release["assets"]}
+        os.makedirs(target, exist_ok=True)
+        for name in ("manifest.json", "main.js", "styles.css"):
+            if name in assets:
+                with open(os.path.join(target, name), "wb") as fh:
+                    fh.write(fetch(assets[name]))
+
+        print("  + %s %s" % (plugin_id, release.get("tag_name", "")))
+        installed += 1
+    except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError, KeyError) as exc:
+        print("  x %s: %s" % (plugin_id, exc))
+        failed.append(plugin_id)
+
+print("")
+{% if es %}print("Instalados: %d | Ya estaban: %d | Fallidos: %d" % (installed, skipped, len(failed)))
+if failed:
+    print("Revisa a mano: %s" % ", ".join(failed))
+    print("Si el error es 403, es el límite de la API de GitHub sin autenticar (60/hora). Espera un rato.")
+print("")
+print("Ahora abre el vault en Obsidian. Si ya estaba abierto: Ctrl+P -> Reload app without saving.")
+{% else %}print("Installed: %d | Already there: %d | Failed: %d" % (installed, skipped, len(failed)))
+if failed:
+    print("Check by hand: %s" % ", ".join(failed))
+    print("If the error is 403, that's GitHub's unauthenticated API limit (60/hour). Wait a while.")
+print("")
+print("Now open the vault in Obsidian. If it was already open: Ctrl+P -> Reload app without saving.")
+{% endif %}PYTHON

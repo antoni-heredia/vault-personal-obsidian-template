@@ -1,0 +1,159 @@
+{% if es -%}
+# Vault de Obsidian — {{ nombre_vault }}
+
+Vault de notas personales en español{% if autor %}, de {{ autor }}{% endif %}. No es un proyecto de código: no hay build, tests ni dependencias. Todo son archivos markdown.
+
+Escribe siempre en **español (es-ES)**.
+
+## Estructura
+
+| Carpeta | Qué va dentro |
+|---|---|
+| `{{ dir_inbox }}` | Captura sin clasificar. Se vacía en la revisión semanal |
+| `{{ dir_proyectos }}` | Esfuerzos con fecha de fin y resultado concreto |
+| `{{ dir_areas }}` | Responsabilidades continuas, sin fecha de fin |
+| `{{ dir_recursos }}` | Material de referencia y notas de lectura |
+| `{{ dir_archivo }}` | Lo inactivo. Nunca se borra, se archiva |
+| `{{ dir_notas }}` | Notas permanentes atómicas estilo Zettelkasten |
+| `{{ dir_diario }}` | Notas diarias en `YYYY/YYYY-MM-DD.md` |
+| `{{ dir_sprints }}` | Sprints de 2 semanas en `YYYY/YYYY-Wnn/`, nombrados por semana ISO (`{{ anio }}/{{ sprint_semana }}/{{ sprint_semana }}.md` y tablero). `Sprints.md` y `{{ n_backlog }}.md` en la raíz |
+| `{{ dir_meta }}` | Plantillas, adjuntos{% if incluir_transcripciones %}, grabaciones, transcripciones{% endif %} y scripts |
+
+Es un híbrido: PARA para lo accionable (`01`–`04`), Zettelkasten para el conocimiento (`{{ dir_notas }}`), y una capa de tiempo encima (`06`–`07`).
+
+## Convenciones
+
+- **Nombres de carpeta sin acentos ni eñes** (`{{ dir_areas }}`, no `02 Áreas`){% if en_la_nube %}: el vault vive en una carpeta sincronizada en la nube y se sincroniza entre dispositivos{% endif %}. Dentro de las notas sí se escribe con acentos normales.
+- **Enlaces wiki** `[[nota]]`, en formato más corto posible. Nunca markdown links entre notas.
+- **Frontmatter YAML** en toda nota nueva, con al menos `tags`.
+- **Fechas** siempre `YYYY-MM-DD`. Nada de fechas relativas ("la semana que viene") en el contenido de las notas: conviértelas a fecha absoluta.
+- **Adjuntos** a `{{ dir_meta }}/{{ dir_adjuntos }}`.
+- Las notas índice de cada carpeta se llaman igual que la carpeta sin el número (`{{ dir_proyectos[3:] }}.md` en `{{ dir_proyectos }}`) y terminan con un enlace `← [[Home]]`.
+
+## Plantillas
+
+Están en `{{ dir_meta }}/{{ dir_plantillas }}`. Al crear una nota nueva de un tipo conocido, **usa la plantilla correspondiente** en lugar de inventarte la estructura:
+
+`{{ tpl_diaria }}` · `{{ tpl_proyecto }}` · `{{ tpl_area }}` · `{{ tpl_lectura }}` · `{{ tpl_permanente }}` · `{{ tpl_reunion }}` · `{{ tpl_revision }}` · `{{ tpl_sprint }}` · `{{ tpl_tablero }}`
+
+Para crear un nuevo sprint hay dos caminos:
+
+- **QuickAdd** → comando *Crear sprint*. Calcula la siguiente semana (+2) a partir del último sprint existente y crea carpeta, nota y tablero de una vez.
+- **Templater** → *Open insert template modal* → *{{ tpl_nuevo_sprint }}*, y escribe la semana ISO (`{{ sprint_semana }}`). Crea las carpetas y te dice qué plantillas insertar.
+
+{% raw %}Para otras plantillas, rellena manualmente: quita el texto en cursiva de instrucciones — son guías para el humano, no contenido. Sustituye las variables `{{title}}`, `{{date}}` y `{{time}}` por valores reales.{% endraw %}
+
+Los tableros Kanban (`{{ n_backlog }}.md`, `* {{ suf_tablero }}.md`) llevan frontmatter `kanban-plugin: board` y un bloque `%% kanban:settings %%` al final. **No los edites como markdown normal sin conservar esa estructura** o el plugin deja de reconocerlos. Dentro de un tablero solo van tarjetas: **nada de bloques ```tasks o ```dataview**, que rompen el formato del plugin. Las consultas van en la nota de sprint.
+
+## Tareas
+
+Formato de tarjeta: `- [ ] Verbo + resultado [[Proyecto]] 📅 YYYY-MM-DD ⏫`, con el contexto y el criterio de "hecho" en el cuerpo de la tarjeta.
+
+- Los emojis son sintaxis del plugin **Tasks**: `📅` vencimiento, `⏫`/`🔽` prioridad, `✅` cierre (lo pone él). No uses el botón de fecha de Kanban (`@{...}`): dos sistemas de fechas en la misma línea y ninguna consulta que vea las dos.
+- **El estado es la columna del tablero, no un campo.** No escribas `estado::` en una tarea.
+- La nota de sprint **no lista las tareas**: las lee del tablero con bloques ```tasks filtrados por `path includes <sprint> {{ suf_tablero }}`. Fuente única.
+
+## Notas permanentes (`{{ dir_notas }}`)
+
+Al crear una:
+
+1. Una nota, una idea. Si hace falta un "y" en el título, son dos notas.
+2. Título en forma de **afirmación**, no de tema: *"El interés compuesto premia el tiempo, no la cantidad"*, no *"Interés compuesto"*.
+3. Mínimo dos enlaces salientes, cada uno con una frase explicando **por qué** se conecta.
+{% if incluir_transcripciones %}
+## Transcripciones
+
+`{{ dir_meta }}/{{ dir_grabaciones }}` (audio) → transcripción → `{{ dir_meta }}/{{ dir_transcripciones }}` (markdown) → nota.
+
+El detalle de herramientas y decisiones está en `{{ dir_recursos }}/{{ n_guia_audio }}.md`.
+
+Al convertir una transcripción en nota:
+
+- La transcripción es **materia prima sin revisar**. Los nombres propios, siglas y cifras suelen venir mal.
+- **Marca lo que no puedas verificar** en vez de darlo por bueno. Si un nombre o una cifra suena dudoso, déjalo señalado (⚠️) para que el usuario lo compruebe contra el audio en lugar de escribirlo como si fuera seguro.
+- No hay separación de hablantes garantizada: el texto viene en bloque. No atribuyas una frase a una persona concreta si la transcripción no lo dice.
+- Prioriza **decisiones y acuerdos** sobre el relato de lo que se discutió. Es lo único que alguien relee.
+{% endif %}
+## Al terminar
+
+Si creas notas nuevas, enlázalas desde la nota índice de su carpeta o desde `Home.md`. Una nota que no está enlazada desde ningún sitio se pierde.
+{%- else -%}
+# Obsidian vault — {{ nombre_vault }}
+
+Personal note vault{% if autor %} belonging to {{ autor }}{% endif %}. This is not a code project: no build, no tests, no dependencies. Everything is markdown files.
+
+Always write in **English**.
+
+## Structure
+
+| Folder | What goes in it |
+|---|---|
+| `{{ dir_inbox }}` | Unsorted capture. Emptied during the weekly review |
+| `{{ dir_proyectos }}` | Efforts with an end date and a concrete outcome |
+| `{{ dir_areas }}` | Ongoing responsibilities, no end date |
+| `{{ dir_recursos }}` | Reference material and reading notes |
+| `{{ dir_archivo }}` | The inactive stuff. Never deleted, archived |
+| `{{ dir_notas }}` | Atomic permanent notes, Zettelkasten style |
+| `{{ dir_diario }}` | Daily notes at `YYYY/YYYY-MM-DD.md` |
+| `{{ dir_sprints }}` | Two-week sprints at `YYYY/YYYY-Wnn/`, named after the ISO week (`{{ anio }}/{{ sprint_semana }}/{{ sprint_semana }}.md` plus board). `Sprints.md` and `{{ n_backlog }}.md` live at the root |
+| `{{ dir_meta }}` | Templates, attachments{% if incluir_transcripciones %}, recordings, transcripts{% endif %} and scripts |
+
+It is a hybrid: PARA for the actionable part (`01`–`04`), Zettelkasten for knowledge (`{{ dir_notas }}`), and a time layer on top (`06`–`07`).
+
+## Conventions
+
+- **Wiki links** `[[note]]`, in the shortest possible form. Never markdown links between notes.
+- **YAML frontmatter** on every new note, with at least `tags`.
+- **Dates** always `YYYY-MM-DD`. No relative dates ("next week") inside note content: convert them to absolute dates.
+- **Attachments** go to `{{ dir_meta }}/{{ dir_adjuntos }}`.
+- Each folder's index note is named after the folder without the number (`{{ dir_proyectos[3:] }}.md` inside `{{ dir_proyectos }}`) and ends with a `← [[Home]]` link.
+{% if en_la_nube %}- The vault lives inside a cloud-synced folder, so keep heavy binaries out of it.
+{% endif %}
+## Templates
+
+They live in `{{ dir_meta }}/{{ dir_plantillas }}`. When creating a new note of a known type, **use the matching template** instead of inventing the structure:
+
+`{{ tpl_diaria }}` · `{{ tpl_proyecto }}` · `{{ tpl_area }}` · `{{ tpl_lectura }}` · `{{ tpl_permanente }}` · `{{ tpl_reunion }}` · `{{ tpl_revision }}` · `{{ tpl_sprint }}` · `{{ tpl_tablero }}`
+
+To create a new sprint there are two paths:
+
+- **QuickAdd** → *Create sprint* command. Works out the next week (+2) from the latest existing sprint and creates folder, note and board in one go.
+- **Templater** → *Open insert template modal* → *{{ tpl_nuevo_sprint }}*, then type the ISO week (`{{ sprint_semana }}`). It creates the folders and tells you which templates to insert.
+
+{% raw %}For the other templates, fill them in by hand: strip the italic instruction text — it is guidance for the human, not content. Replace the `{{title}}`, `{{date}}` and `{{time}}` variables with real values.{% endraw %}
+
+Kanban boards (`{{ n_backlog }}.md`, `* {{ suf_tablero }}.md`) carry `kanban-plugin: board` frontmatter and a `%% kanban:settings %%` block at the end. **Do not edit them as plain markdown without preserving that structure** or the plugin stops recognising them. A board holds cards only: **no ```tasks or ```dataview blocks**, they break the plugin's format. Queries belong in the sprint note.
+
+## Tasks
+
+Card format: `- [ ] Verb + outcome [[Project]] 📅 YYYY-MM-DD ⏫`, with the context and the definition of done in the card body.
+
+- The emoji are **Tasks** plugin syntax: `📅` due, `⏫`/`🔽` priority, `✅` done (the plugin adds it). Do not use Kanban's own date button (`@{...}`): two date systems on the same line and no query that sees both.
+- **Status is the board column, not a field.** Never write `status::` on a task.
+- The sprint note **does not list tasks**: it reads them from the board with ```tasks blocks filtered by `path includes <sprint> {{ suf_tablero }}`. Single source.
+
+## Permanent notes (`{{ dir_notas }}`)
+
+When creating one:
+
+1. One note, one idea. If the title needs an "and", it is two notes.
+2. Title as a **claim**, not a topic: *"Compound interest rewards time, not amount"*, not *"Compound interest"*.
+3. At least two outgoing links, each with one sentence explaining **why** it connects.
+{% if incluir_transcripciones %}
+## Transcripts
+
+`{{ dir_meta }}/{{ dir_grabaciones }}` (audio) → transcript → `{{ dir_meta }}/{{ dir_transcripciones }}` (markdown) → note.
+
+Tooling and trade-offs are documented in `{{ dir_recursos }}/{{ n_guia_audio }}.md`.
+
+When turning a transcript into a note:
+
+- A transcript is **unreviewed raw material**. Proper nouns, acronyms and figures usually come out wrong.
+- **Flag what you cannot verify** instead of taking it as read. If a name or a number looks doubtful, mark it (⚠️) so the user can check it against the audio rather than writing it as if it were certain.
+- Speaker separation is not guaranteed: the text arrives as one block. Do not attribute a sentence to a specific person unless the transcript says so.
+- Prioritise **decisions and agreements** over a retelling of what was discussed. That is the only part anyone rereads.
+{% endif %}
+## When you're done
+
+If you create new notes, link them from their folder's index note or from `Home.md`. A note nothing links to is a note that's lost.
+{%- endif %}

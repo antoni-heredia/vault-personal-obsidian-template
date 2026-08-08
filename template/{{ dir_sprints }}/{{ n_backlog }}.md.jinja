@@ -1,0 +1,54 @@
+---
+
+kanban-plugin: board
+
+---
+{% if es %}
+## 🧊 Algún día
+
+- [ ] Todo lo que quieres hacer pero no ahora. Sin culpa: aquí es donde va lo que no cabe.
+
+
+## 📥 Sin refinar
+
+- [ ] Ideas que aún no sabes si son tarea, proyecto o nada. Vienen del [[{{ dir_inbox }}/{{ n_inbox }}|{{ n_inbox }}]].
+
+
+## ✅ Listo para un sprint
+
+- [ ] Una tarea está lista cuando sabes qué hay que hacer, cuánto te va a costar más o menos, y de qué [[{{ dir_proyectos }}/{{ n_proyectos }}|proyecto]] sale.
+
+
+## 🚀 En el sprint actual
+
+- [ ] Formato: verbo + resultado [[Proyecto]] ⏫ y el contexto dentro de la tarjeta con Shift+Enter. La fecha 📅 se pone al entrar en un sprint, no aquí.
+- [ ] Se mueven al tablero del sprint al planificar. Esta columna se vacía cada dos semanas.
+{% else %}
+## 🧊 Someday
+
+- [ ] Everything you want to do but not now. No guilt: this is where what doesn't fit goes.
+
+
+## 📥 Unrefined
+
+- [ ] Ideas you don't yet know are a task, a project or nothing. They come from the [[{{ dir_inbox }}/{{ n_inbox }}|{{ n_inbox }}]].
+
+
+## ✅ Ready for a sprint
+
+- [ ] A task is ready when you know what has to be done, roughly what it will cost you, and which [[{{ dir_proyectos }}/{{ n_proyectos }}|project]] it comes from.
+
+
+## 🚀 In the current sprint
+
+- [ ] Format: verb + outcome [[Project]] ⏫ with the context inside the card via Shift+Enter. The 📅 date is set when it enters a sprint, not here.
+- [ ] These move to the sprint board at planning time. This column empties every two weeks.
+{% endif %}
+
+
+
+%% kanban:settings
+```
+{"kanban-plugin":"board","show-checkboxes":true,"date-format":"YYYY-MM-DD","date-display-format":"D MMM","link-date-to-daily-note":true,"show-relative-date":true,"new-line-trigger":"shift-enter","lane-width":320,"show-add-list":true}
+```
+%%

@@ -1,0 +1,280 @@
+{% if es %}// Crea automáticamente el siguiente sprint (+2 semanas sobre el último que exista).
+// Uso: QuickAdd -> Macro -> Script Command -> crear-sprint.js
+{% else %}// Automatically creates the next sprint (+2 weeks over the latest existing one).
+// Usage: QuickAdd -> Macro -> Script Command -> crear-sprint.js
+{% endif %}
+const SPRINTS_ROOT = "{{ dir_sprints }}";
+const BOARD_SUFFIX = "{{ suf_tablero }}";
+const BACKLOG = "{{ n_backlog }}";
+const SPRINTS_INDEX = "{{ n_sprints }}";
+
+const app = this.app;
+const vault = app.vault;
+
+function sprintNote(name, previous) {
+  return `---
+tags:
+  - sprint
+{% if es %}estado: planificando
+inicio:
+fin:
+objetivo:
+capacidad_horas:
+comprometido:
+completado:{% else %}status: planning
+start:
+end:
+goal:
+capacity_hours:
+committed:
+completed:{% endif %}
+---
+
+# Sprint ${name}
+{% if es %}
+**Del** \`inicio\` **al** \`fin\` · Tablero: [[${name} ${BOARD_SUFFIX}]]
+
+## 🎯 Objetivo del sprint
+
+*Una frase, en términos de resultado. Si todo lo demás fallara pero esto saliera, el sprint habría valido la pena.*
+
+>
+
+## 📦 Compromiso
+
+**Pendiente:**
+
+\`\`\`tasks
+not done
+path includes ${name}/${name} ${BOARD_SUFFIX}
+sort by priority
+short mode
+\`\`\`
+
+**Capacidad estimada:** __ h libres en dos semanas → comprometo __ h
+
+## 🚧 Impedimentos
+
+| Fecha | Qué pasó | Qué costó |
+|---|---|---|
+|  |  |  |
+
+## 📊 Cierre
+
+\`\`\`tasks
+done
+path includes ${name}/${name} ${BOARD_SUFFIX}
+short mode
+\`\`\`
+
+- **Comprometido:** __ tareas
+- **Completado:** __ tareas
+- **Objetivo del sprint:** ¿conseguido?
+- **Se quedó fuera:**
+
+## 🪞 Retrospectiva
+
+**¿Qué funcionó?**
+
+-
+
+**¿Qué no funcionó?**
+
+-
+
+**Un solo cambio para el próximo sprint:**
+
+>
+
+## 🔗 Enlaces
+
+- [[${name} ${BOARD_SUFFIX}|Tablero de este sprint]] — donde viven las tareas
+- [[${SPRINTS_INDEX}]] · [[${BACKLOG}]] — sistema y piscina de trabajo
+- Sprint anterior: [[${previous}]]
+- Sprint siguiente: [[ ]]
+{% else %}
+**From** \`start\` **to** \`end\` · Board: [[${name} ${BOARD_SUFFIX}]]
+
+## 🎯 Sprint goal
+
+*One sentence, in terms of outcome. If everything else failed but this landed, the sprint would still have been worth it.*
+
+>
+
+## 📦 Commitment
+
+**Outstanding:**
+
+\`\`\`tasks
+not done
+path includes ${name}/${name} ${BOARD_SUFFIX}
+sort by priority
+short mode
+\`\`\`
+
+**Estimated capacity:** __ free hours over two weeks → committing __ h
+
+## 🚧 Impediments
+
+| Date | What happened | What it cost |
+|---|---|---|
+|  |  |  |
+
+## 📊 Close
+
+\`\`\`tasks
+done
+path includes ${name}/${name} ${BOARD_SUFFIX}
+short mode
+\`\`\`
+
+- **Committed:** __ tasks
+- **Completed:** __ tasks
+- **Sprint goal:** achieved?
+- **Left out:**
+
+## 🪞 Retrospective
+
+**What worked?**
+
+-
+
+**What didn't?**
+
+-
+
+**One single change for the next sprint:**
+
+>
+
+## 🔗 Links
+
+- [[${name} ${BOARD_SUFFIX}|This sprint's board]] — where the tasks live
+- [[${SPRINTS_INDEX}]] · [[${BACKLOG}]] — the system and the work pool
+- Previous sprint: [[${previous}]]
+- Next sprint: [[ ]]
+{% endif %}`;
+}
+
+function boardNote() {
+  return `---
+
+kanban-plugin: board
+
+---
+{% if es %}
+## 📋 Comprometido
+
+
+## 🔨 En curso
+
+- [ ] Máximo dos tarjetas aquí a la vez. En serio: dos.
+
+
+## 🚧 Bloqueado
+
+
+## ✅ Hecho
+
+**Complete**
+{% else %}
+## 📋 Committed
+
+
+## 🔨 In progress
+
+- [ ] Two cards here at most, at any time. Seriously: two.
+
+
+## 🚧 Blocked
+
+
+## ✅ Done
+
+**Complete**
+{% endif %}
+
+
+
+%% kanban:settings
+\`\`\`
+{"kanban-plugin":"board","show-checkboxes":true,"date-format":"YYYY-MM-DD","date-display-format":"D MMM","link-date-to-daily-note":true,"show-relative-date":true,"new-line-trigger":"shift-enter","lane-width":320,"show-add-list":true,"archive-with-date":true}
+\`\`\`
+%%
+`;
+}
+
+{% if es %}// Semanas ISO de un año: 52, o 53 si el 1 de enero (o el 31 de diciembre en
+// bisiesto) cae en jueves.
+{% else %}// ISO weeks in a year: 52, or 53 when 1 January (or 31 December in a leap
+// year) falls on a Thursday.
+{% endif %}function isoWeeksInYear(year) {
+  const jan1 = new Date(Date.UTC(year, 0, 1)).getUTCDay();
+  const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  return jan1 === 4 || (isLeap && jan1 === 3) ? 53 : 52;
+}
+
+async function crearSprint() {
+  try {
+    const base = vault.getAbstractFileByPath(SPRINTS_ROOT);
+    if (!base || !base.children) {
+{% if es %}      new Notice(`❌ Carpeta ${SPRINTS_ROOT} no encontrada`);
+{% else %}      new Notice(`❌ Folder ${SPRINTS_ROOT} not found`);
+{% endif %}      return;
+    }
+
+    const found = [];
+    for (const yearFolder of base.children) {
+      if (!yearFolder.children) continue;
+      for (const weekFolder of yearFolder.children) {
+        if (weekFolder.name && /^\d{4}-W\d{2}$/.test(weekFolder.name)) {
+          found.push(weekFolder.name);
+        }
+      }
+    }
+
+    if (found.length === 0) {
+{% if es %}      new Notice("❌ No hay sprints existentes. Crea el primero a mano.");
+{% else %}      new Notice("❌ No existing sprints. Create the first one by hand.");
+{% endif %}      return;
+    }
+
+    found.sort();
+    const last = found[found.length - 1];
+
+    let year = parseInt(last.substring(0, 4), 10);
+    let week = parseInt(last.substring(6, 8), 10) + 2;
+
+    const weeksThisYear = isoWeeksInYear(year);
+    if (week > weeksThisYear) {
+      week -= weeksThisYear;
+      year += 1;
+    }
+
+    const next = `${year}-W${String(week).padStart(2, "0")}`;
+    const yearPath = `${SPRINTS_ROOT}/${year}`;
+    const sprintPath = `${yearPath}/${next}`;
+
+    if (!vault.getAbstractFileByPath(yearPath)) {
+      await vault.createFolder(yearPath);
+    }
+
+    if (vault.getAbstractFileByPath(sprintPath)) {
+{% if es %}      new Notice(`⚠️ El sprint ${next} ya existe`);
+{% else %}      new Notice(`⚠️ Sprint ${next} already exists`);
+{% endif %}      return;
+    }
+
+    await vault.createFolder(sprintPath);
+    await vault.create(`${sprintPath}/${next}.md`, sprintNote(next, last));
+    await vault.create(`${sprintPath}/${next} ${BOARD_SUFFIX}.md`, boardNote());
+
+{% if es %}    new Notice(`✅ Sprint ${next} creado`);
+{% else %}    new Notice(`✅ Sprint ${next} created`);
+{% endif %}  } catch (error) {
+    new Notice(`❌ Error: ${error.message}`);
+    console.error(error);
+  }
+}
+
+crearSprint();

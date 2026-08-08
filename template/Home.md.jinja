@@ -1,0 +1,103 @@
+---
+tags:
+  - moc
+cssclasses:
+  - home
+---
+{% if es %}
+# 🏠 Home
+
+Portada del vault **{{ nombre_vault }}**. Todo empieza aquí.
+
+## 🚀 Acceso rápido
+
+- [[{{ dir_inbox }}/{{ dir_inbox[3:] }}|📥 Inbox]] — todo lo que entra sin clasificar
+- [[{{ dir_diario }}/{{ dir_diario[3:] }}|📅 Diario]] — nota de hoy y registro
+- [[{{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}|🏃 Tablero del sprint]] — el trabajo de estas dos semanas
+- [[{{ dir_proyectos }}/{{ dir_proyectos[3:] }}|🎯 Proyectos]] — con fecha de fin y resultado concreto
+- [[{{ dir_areas }}/{{ dir_areas[3:] }}|🌱 Áreas]] — responsabilidades continuas
+- [[{{ dir_recursos }}/{{ dir_recursos[3:] }}|📚 Recursos]] — temas de interés y material de referencia
+- [[{{ dir_notas }}/{{ dir_notas[3:] }}|🧠 Notas]] — ideas propias, atómicas y enlazadas
+- [[{{ dir_archivo }}/{{ dir_archivo[3:] }}|📦 Archivo]] — lo inactivo
+
+## 🗺️ Cómo funciona este vault
+
+Es un híbrido de dos métodos:
+
+| Zona | Método | Pregunta que responde |
+|---|---|---|
+| `01`–`04` | PARA | ¿Qué tengo que hacer y dónde guardo lo útil? |
+| `{{ dir_notas }}` | Zettelkasten | ¿Qué he entendido y cómo se conecta? |
+| `06`–`07` | Diario y sprints | ¿Qué hago hoy y estas dos semanas? |
+
+**El flujo normal:**
+
+1. Capturas rápido en `{{ dir_inbox }}` (o en la nota diaria).
+2. Procesas: cada nota va a Proyecto, Área, Recurso o se convierte en Nota permanente.
+3. Cuando algo termina o se enfría, lo mueves a `{{ dir_archivo }}`. No se borra.
+
+**La regla del Zettelkasten:** una nota = una idea, escrita con tus palabras, con un título que sea una afirmación (no un tema). Enlázala a otras dos notas como mínimo antes de darla por buena.
+
+## 🛠️ Flujos
+
+- [[{{ dir_meta }}/{{ n_primeros_pasos }}|🧭 Primeros pasos]] — qué hacer nada más crear el vault
+{% if incluir_transcripciones %}- [[{{ dir_recursos }}/{{ n_guia_audio }}|🎙️ {{ n_guia_audio }}]] — audio → transcripción → nota
+- [[{{ dir_meta }}/{{ dir_grabaciones }}/{{ dir_grabaciones }}|📁 Grabaciones pendientes]]
+{% endif %}
+## 📌 Notas fijadas
+
+*Marca aquí con favoritos o enlaces lo que consultes a diario.*
+
+## 🔍 Revisión
+
+- **Semanal:** vaciar Inbox, revisar proyectos activos, mover lo terminado a Archivo.
+- **Mensual:** repasar Áreas, releer notas nuevas de `{{ dir_notas }}` y buscarles conexiones.
+{% else %}
+# 🏠 Home
+
+Front page of the **{{ nombre_vault }}** vault. Everything starts here.
+
+## 🚀 Quick access
+
+- [[{{ dir_inbox }}/{{ dir_inbox[3:] }}|📥 Inbox]] — everything that comes in unsorted
+- [[{{ dir_diario }}/{{ dir_diario[3:] }}|📅 Journal]] — today's note and the log
+- [[{{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}|🏃 Sprint board]] — the work for these two weeks
+- [[{{ dir_proyectos }}/{{ dir_proyectos[3:] }}|🎯 Projects]] — with an end date and a concrete outcome
+- [[{{ dir_areas }}/{{ dir_areas[3:] }}|🌱 Areas]] — ongoing responsibilities
+- [[{{ dir_recursos }}/{{ dir_recursos[3:] }}|📚 Resources]] — topics of interest and reference material
+- [[{{ dir_notas }}/{{ dir_notas[3:] }}|🧠 Notes]] — your own ideas, atomic and linked
+- [[{{ dir_archivo }}/{{ dir_archivo[3:] }}|📦 Archive]] — the inactive stuff
+
+## 🗺️ How this vault works
+
+It is a hybrid of two methods:
+
+| Zone | Method | Question it answers |
+|---|---|---|
+| `01`–`04` | PARA | What do I have to do, and where do I keep what's useful? |
+| `{{ dir_notas }}` | Zettelkasten | What have I understood, and how does it connect? |
+| `06`–`07` | Journal and sprints | What am I doing today and over these two weeks? |
+
+**The normal flow:**
+
+1. Capture fast in `{{ dir_inbox }}` (or in the daily note).
+2. Process: every note goes to a Project, an Area, a Resource, or becomes a permanent note.
+3. When something finishes or goes cold, move it to `{{ dir_archivo }}`. Nothing gets deleted.
+
+**The Zettelkasten rule:** one note = one idea, written in your own words, with a title that is a claim (not a topic). Link it to at least two other notes before calling it done.
+
+## 🛠️ Workflows
+
+- [[{{ dir_meta }}/{{ n_primeros_pasos }}|🧭 Getting started]] — what to do right after creating the vault
+{% if incluir_transcripciones %}- [[{{ dir_recursos }}/{{ n_guia_audio }}|🎙️ {{ n_guia_audio }}]] — audio → transcript → note
+- [[{{ dir_meta }}/{{ dir_grabaciones }}/{{ dir_grabaciones }}|📁 Pending recordings]]
+{% endif %}
+## 📌 Pinned notes
+
+*Bookmark or link here whatever you look at daily.*
+
+## 🔍 Review
+
+- **Weekly:** empty the Inbox, review active projects, move what's finished to the Archive.
+- **Monthly:** go through Areas, reread new notes in `{{ dir_notas }}` and look for connections.
+{% endif %}

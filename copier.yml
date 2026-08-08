@@ -1,0 +1,379 @@
+_subdirectory: template
+_answers_file: .copier-answers.yml
+_min_copier_version: "9.0.0"
+
+_exclude:
+  - "copier.yml"
+  - "copier.yaml"
+  - "~*"
+  - "*.py[co]"
+  - "__pycache__"
+  - ".git"
+  - ".DS_Store"
+
+_message_after_copy: |
+
+  {% if idioma == 'es' %}
+  Vault creado en {{ _copier_conf.dst_path }}
+
+  Siguientes pasos:
+
+    1. Instalar los plugins de la comunidad (descarga ~10 MB desde GitHub):
+
+         cd "{{ _copier_conf.dst_path }}"
+         pwsh "{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.ps1"     # Windows
+         bash "{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.sh"      # macOS y Linux
+
+    2. Abrir la carpeta como vault en Obsidian y confiar en los plugins
+       cuando lo pregunte.
+
+    3. Leer "{{ dir_meta }}/{{ n_primeros_pasos }}.md" y luego "Home.md".
+  {% else %}
+  Vault created at {{ _copier_conf.dst_path }}
+
+  Next steps:
+
+    1. Install the community plugins (downloads ~10 MB from GitHub):
+
+         cd "{{ _copier_conf.dst_path }}"
+         pwsh "{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.ps1"     # Windows
+         bash "{{ dir_meta }}/{{ dir_scripts }}/instalar-plugins.sh"      # macOS and Linux
+
+    2. Open the folder as a vault in Obsidian and trust the plugins when
+       prompted.
+
+    3. Read "{{ dir_meta }}/{{ n_primeros_pasos }}.md", then "Home.md".
+  {% endif %}
+
+_message_after_update: |
+
+  {% if idioma == 'es' %}
+  Vault actualizado. Revisa los conflictos (*.rej) si los hay y vuelve a
+  ejecutar el instalador de plugins si has cambiado la selección.
+  {% else %}
+  Vault updated. Check for conflicts (*.rej) and re-run the plugin installer
+  if you changed the plugin selection.
+  {% endif %}
+
+# ===========================================================================
+# Idioma
+# ===========================================================================
+
+idioma:
+  type: str
+  help: |
+    Idioma del vault. Afecta a los nombres de carpeta, a las plantillas y al
+    texto de todas las notas.
+    ---
+    Vault language. Affects folder names, templates and the text of every note.
+  default: es
+  choices:
+    "Español": es
+    "English": en
+
+# ===========================================================================
+# Identidad
+# ===========================================================================
+
+nombre_vault:
+  type: str
+  help: "{% if idioma == 'es' %}Nombre del vault (aparece en Home.md y en CLAUDE.md){% else %}Vault name (shown in Home.md and CLAUDE.md){% endif %}"
+  default: Personal
+
+autor:
+  type: str
+  help: "{% if idioma == 'es' %}Tu nombre (para la cabecera de CLAUDE.md; déjalo vacío si no quieres){% else %}Your name (for the CLAUDE.md header; leave empty to skip){% endif %}"
+  default: ""
+
+# ===========================================================================
+# Primer sprint
+# ===========================================================================
+
+sprint_semana:
+  type: str
+  help: |
+    {% if idioma == 'es' %}Semana ISO del primer sprint, en formato YYYY-Wnn. Los sprints duran dos
+    semanas y se nombran por la semana de inicio.{% else %}ISO week of the first sprint, formatted YYYY-Wnn. Sprints last two weeks
+    and are named after their starting week.{% endif %}
+  default: "2026-W01"
+  validator: >-
+    {% if not sprint_semana | regex_search('^[0-9]{4}-W[0-9]{2}$') %}
+    {% if idioma == 'es' %}Formato inválido. Usa YYYY-Wnn, por ejemplo 2026-W32.{% else %}Invalid format. Use YYYY-Wnn, e.g. 2026-W32.{% endif %}
+    {% endif %}
+
+sprint_inicio:
+  type: str
+  help: "{% if idioma == 'es' %}Lunes en que empieza el primer sprint (YYYY-MM-DD){% else %}Monday the first sprint starts (YYYY-MM-DD){% endif %}"
+  default: "{{ sprint_semana[:4] }}-01-05"
+  validator: >-
+    {% if not sprint_inicio | regex_search('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') %}
+    {% if idioma == 'es' %}Formato inválido. Usa YYYY-MM-DD.{% else %}Invalid format. Use YYYY-MM-DD.{% endif %}
+    {% endif %}
+
+sprint_fin:
+  type: str
+  help: "{% if idioma == 'es' %}Domingo en que termina el primer sprint (13 días después, YYYY-MM-DD){% else %}Sunday the first sprint ends (13 days later, YYYY-MM-DD){% endif %}"
+  default: "{{ sprint_semana[:4] }}-01-18"
+  validator: >-
+    {% if not sprint_fin | regex_search('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') %}
+    {% if idioma == 'es' %}Formato inválido. Usa YYYY-MM-DD.{% else %}Invalid format. Use YYYY-MM-DD.{% endif %}
+    {% endif %}
+
+# ===========================================================================
+# Entorno
+# ===========================================================================
+
+en_la_nube:
+  type: bool
+  help: |
+    {% if idioma == 'es' %}¿El vault va a vivir dentro de una carpeta sincronizada (Google Drive,
+    OneDrive, Dropbox)? Cambia los avisos sobre tamaño de adjuntos y
+    desaconseja el plugin Git.{% else %}Will the vault live inside a synced folder (Google Drive, OneDrive,
+    Dropbox)? Changes the warnings about attachment size and discourages
+    the Git plugin.{% endif %}
+  default: true
+
+tema:
+  type: str
+  help: "{% if idioma == 'es' %}Tema de Obsidian{% else %}Obsidian theme{% endif %}"
+  default: obsidian
+  choices:
+    "{% if idioma == 'es' %}Oscuro{% else %}Dark{% endif %}": obsidian
+    "{% if idioma == 'es' %}Claro{% else %}Light{% endif %}": moonstone
+    "{% if idioma == 'es' %}El del sistema{% else %}Match system{% endif %}": system
+
+# ===========================================================================
+# Módulos opcionales
+# ===========================================================================
+
+incluir_transcripciones:
+  type: bool
+  help: |
+    {% if idioma == 'es' %}¿Incluir el flujo de grabaciones y transcripciones? Añade dos carpetas en
+    99 Meta y una guía en la carpeta de recursos.{% else %}Include the recordings-and-transcripts workflow? Adds two folders under
+    99 Meta and a guide in the resources folder.{% endif %}
+  default: true
+
+incluir_plugin_git:
+  type: bool
+  help: |
+    {% if idioma == 'es' %}¿Activar el plugin Obsidian Git? Sirve para versionar el vault, pero da
+    conflictos si la carpeta ya la sincroniza Drive u OneDrive.{% else %}Enable the Obsidian Git plugin? Useful for versioning the vault, but it
+    fights with Drive/OneDrive if the folder is already synced.{% endif %}
+  default: "{{ not en_la_nube }}"
+
+incluir_plugin_ia:
+  type: bool
+  help: |
+    {% if idioma == 'es' %}¿Activar el plugin Claudian (agentes de código dentro de Obsidian)?
+    Solo escritorio.{% else %}Enable the Claudian plugin (coding agents inside Obsidian)? Desktop only.{% endif %}
+  default: true
+
+incluir_editing_toolbar:
+  type: bool
+  help: "{% if idioma == 'es' %}¿Activar la barra de edición flotante (Editing Toolbar)?{% else %}Enable the floating Editing Toolbar?{% endif %}"
+  default: true
+
+# ===========================================================================
+# Valores derivados (no se preguntan)
+# ===========================================================================
+
+anio:
+  type: str
+  when: false
+  default: "{{ sprint_semana[:4] }}"
+
+es:
+  type: bool
+  when: false
+  default: "{{ idioma == 'es' }}"
+
+# --- Carpetas del vault ---------------------------------------------------
+# El nombre de la nota índice se deriva quitando el prefijo "NN ".
+
+dir_inbox:
+  type: str
+  when: false
+  default: "00 Inbox"
+
+dir_proyectos:
+  type: str
+  when: false
+  default: "{% if es %}01 Proyectos{% else %}01 Projects{% endif %}"
+
+dir_areas:
+  type: str
+  when: false
+  default: "02 Areas"
+
+dir_recursos:
+  type: str
+  when: false
+  default: "{% if es %}03 Recursos{% else %}03 Resources{% endif %}"
+
+dir_archivo:
+  type: str
+  when: false
+  default: "{% if es %}04 Archivo{% else %}04 Archive{% endif %}"
+
+dir_notas:
+  type: str
+  when: false
+  default: "{% if es %}05 Notas{% else %}05 Notes{% endif %}"
+
+dir_diario:
+  type: str
+  when: false
+  default: "{% if es %}06 Diario{% else %}06 Journal{% endif %}"
+
+dir_sprints:
+  type: str
+  when: false
+  default: "07 Sprints"
+
+dir_meta:
+  type: str
+  when: false
+  default: "99 Meta"
+
+dir_plantillas:
+  type: str
+  when: false
+  default: "{% if es %}Plantillas{% else %}Templates{% endif %}"
+
+dir_adjuntos:
+  type: str
+  when: false
+  default: "{% if es %}Adjuntos{% else %}Attachments{% endif %}"
+
+dir_grabaciones:
+  type: str
+  when: false
+  default: "{% if es %}Grabaciones{% else %}Recordings{% endif %}"
+
+dir_transcripciones:
+  type: str
+  when: false
+  default: "{% if es %}Transcripciones{% else %}Transcripts{% endif %}"
+
+dir_scripts:
+  type: str
+  when: false
+  default: "Scripts"
+
+# --- Nombres de nota ------------------------------------------------------
+# La nota índice de cada carpeta se llama igual que la carpeta sin el "NN ".
+# Se declaran aparte porque los nombres de fichero no admiten ":" en Windows
+# y por tanto no se puede usar el corte `dir_x[3:]` dentro de una ruta.
+
+n_inbox:
+  type: str
+  when: false
+  default: "{{ dir_inbox[3:] }}"
+
+n_proyectos:
+  type: str
+  when: false
+  default: "{{ dir_proyectos[3:] }}"
+
+n_areas:
+  type: str
+  when: false
+  default: "{{ dir_areas[3:] }}"
+
+n_recursos:
+  type: str
+  when: false
+  default: "{{ dir_recursos[3:] }}"
+
+n_archivo:
+  type: str
+  when: false
+  default: "{{ dir_archivo[3:] }}"
+
+n_notas:
+  type: str
+  when: false
+  default: "{{ dir_notas[3:] }}"
+
+n_diario:
+  type: str
+  when: false
+  default: "{{ dir_diario[3:] }}"
+
+n_sprints:
+  type: str
+  when: false
+  default: "{{ dir_sprints[3:] }}"
+
+n_backlog:
+  type: str
+  when: false
+  default: "Backlog"
+
+n_primeros_pasos:
+  type: str
+  when: false
+  default: "{% if es %}Primeros pasos{% else %}Getting started{% endif %}"
+
+n_guia_audio:
+  type: str
+  when: false
+  default: "{% if es %}Grabar y transcribir reuniones{% else %}Recording and transcribing meetings{% endif %}"
+
+suf_tablero:
+  type: str
+  when: false
+  default: "{% if es %}Tablero{% else %}Board{% endif %}"
+
+# --- Nombres de plantilla -------------------------------------------------
+
+tpl_diaria:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Nota diaria{% else %}Template - Daily note{% endif %}"
+
+tpl_proyecto:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Proyecto{% else %}Template - Project{% endif %}"
+
+tpl_area:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Area{% else %}Template - Area{% endif %}"
+
+tpl_lectura:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Lectura{% else %}Template - Reading{% endif %}"
+
+tpl_permanente:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Nota permanente{% else %}Template - Permanent note{% endif %}"
+
+tpl_reunion:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Reunion{% else %}Template - Meeting{% endif %}"
+
+tpl_revision:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Revision semanal{% else %}Template - Weekly review{% endif %}"
+
+tpl_sprint:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Sprint{% else %}Template - Sprint{% endif %}"
+
+tpl_tablero:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Sprint Tablero{% else %}Template - Sprint Board{% endif %}"
+
+tpl_nuevo_sprint:
+  type: str
+  when: false
+  default: "{% if es %}Plantilla - Nuevo Sprint{% else %}Template - New Sprint{% endif %}"

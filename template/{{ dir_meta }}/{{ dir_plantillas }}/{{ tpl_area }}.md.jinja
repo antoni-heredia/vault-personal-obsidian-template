@@ -1,0 +1,60 @@
+{%- set V_TITULO = '{{title}}' -%}
+{%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
+---
+{% if es %}tags:
+  - area
+revisado: {{ V_FECHA }}{% else %}tags:
+  - area
+reviewed: {{ V_FECHA }}{% endif %}
+---
+
+# {{ V_TITULO }}
+{% if es %}
+## 🎚️ El estándar
+
+*¿Qué nivel quiero mantener aquí? No un objetivo con fecha, sino una línea por debajo de la cual no quiero caer. Ej.: "entrenar tres veces por semana", "cero facturas sin pagar a fin de mes".*
+
+## 📊 Cómo sé que voy bien
+
+-
+
+## 🎯 Proyectos activos en esta área
+
+-
+
+## 📚 Recursos
+
+-
+
+## 📓 Notas y seguimiento
+
+-
+
+---
+
+**Revisión mensual:** ¿sigo en el estándar? ¿hay algo aquí que debería convertirse en un proyecto con fecha?
+{% else %}
+## 🎚️ The standard
+
+*What level do I want to hold here? Not a goal with a date, but a line I don't want to fall below. E.g. "train three times a week", "zero unpaid invoices at month end".*
+
+## 📊 How I know I'm on track
+
+-
+
+## 🎯 Active projects in this area
+
+-
+
+## 📚 Resources
+
+-
+
+## 📓 Notes and follow-up
+
+-
+
+---
+
+**Monthly review:** am I still at the standard? Is there something here that should become a project with a date?
+{% endif %}
