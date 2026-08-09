@@ -1,140 +1,132 @@
 # vault-personal-obsidian-template
 
-Plantilla [Copier](https://copier.readthedocs.io) para generar un vault de Obsidian ya montado: estructura de carpetas, notas índice, plantillas de nota, tableros Kanban, sprints de dos semanas y la configuración de los plugins que hacen que todo eso funcione.
+*[Español](README.es.md)*
 
-Disponible en **español** e **inglés**.
+A [Copier](https://copier.readthedocs.io) template that generates a ready-to-use Obsidian vault: folder structure, index notes, note templates, Kanban boards, two-week sprints and the configuration for the plugins that make all of it work.
 
-> *English summary at the bottom.*
+Available in **English** and **Spanish** — pick the language when generating and folder names, note text and plugin config all follow.
 
 ---
 
-## Qué genera
+## What it generates
 
-Un vault híbrido **PARA + Zettelkasten + capa de tiempo**:
+A hybrid **PARA + Zettelkasten + time layer** vault:
 
-| Carpeta | Qué va dentro |
+| Folder | What goes in it |
 |---|---|
-| `00 Inbox` | Captura sin clasificar. Se vacía en la revisión semanal |
-| `01 Proyectos` | Esfuerzos con fecha de fin y resultado concreto |
-| `02 Areas` | Responsabilidades continuas, sin fecha de fin |
-| `03 Recursos` | Material de referencia y notas de lectura |
-| `04 Archivo` | Lo inactivo. Nunca se borra, se archiva |
-| `05 Notas` | Notas permanentes atómicas estilo Zettelkasten |
-| `06 Diario` | Notas diarias en `YYYY/YYYY-MM-DD.md` |
-| `07 Sprints` | Sprints de dos semanas por semana ISO, más `Backlog` |
-| `99 Meta` | Plantillas, adjuntos, grabaciones, transcripciones y scripts |
+| `00 Inbox` | Unsorted capture. Emptied during the weekly review |
+| `01 Projects` | Efforts with an end date and a concrete outcome |
+| `02 Areas` | Ongoing responsibilities, no end date |
+| `03 Resources` | Reference material and reading notes |
+| `04 Archive` | The inactive stuff. Never deleted, archived |
+| `05 Notes` | Atomic permanent notes, Zettelkasten style |
+| `06 Journal` | Daily notes at `YYYY/YYYY-MM-DD.md` |
+| `07 Sprints` | Two-week sprints by ISO week, plus a `Backlog` |
+| `99 Meta` | Templates, attachments, recordings, transcripts and scripts |
 
-En inglés los nombres cambian (`01 Projects`, `05 Notes`, `06 Journal`…). Todo lo demás —enlaces, consultas, configuración de plugins— se ajusta solo.
+In Spanish the names change (`01 Proyectos`, `05 Notas`, `06 Diario`…). Everything else — links, queries, plugin configuration — adjusts itself.
 
-Además del árbol de carpetas trae:
+Beyond the folder tree it ships:
 
-- **`Home.md`**, la portada que explica el sistema entero en dos minutos.
-- **`CLAUDE.md`**, las convenciones del vault para agentes de código.
-- **9 plantillas de nota** (diaria, proyecto, área, lectura, nota permanente, reunión, revisión semanal, sprint y tablero).
-- **Un primer sprint ya creado**, con su nota y su tablero Kanban enlazados por consultas de Tasks.
-- **Dos scripts** para crear el siguiente sprint sin copiar y pegar.
+- **`Home.md`**, the front page that explains the whole system in two minutes.
+- **`CLAUDE.md`**, the vault's conventions for coding agents.
+- **9 note templates** (daily, project, area, reading, permanent note, meeting, weekly review, sprint and board).
+- **A first sprint, already created**, with its note and its Kanban board wired together by Tasks queries.
+- **Two scripts** for creating the next sprint without copy-pasting.
 
-## Uso
+## Usage
 
 ```bash
-uv tool install copier      # o: pipx install copier
-copier copy gh:antoni-heredia/vault-personal-obsidian-template mi-vault
+uv tool install copier      # or: pipx install copier
+copier copy gh:antoni-heredia/vault-personal-obsidian-template my-vault
 ```
 
-Copier hace unas preguntas (idioma, nombre, primer sprint, plugins opcionales) y escribe el vault en `mi-vault`.
+Copier asks a handful of questions (language, name, first sprint, optional plugins) and writes the vault into `my-vault`.
 
-Después:
+Then:
 
 ```bash
-cd mi-vault
+cd my-vault
 pwsh "99 Meta/Scripts/instalar-plugins.ps1"     # Windows
-bash "99 Meta/Scripts/instalar-plugins.sh"      # macOS y Linux
+bash "99 Meta/Scripts/instalar-plugins.sh"      # macOS and Linux
 ```
 
-Y abre la carpeta como vault en Obsidian.
+And open the folder as a vault in Obsidian.
 
-### Actualizar un vault ya generado
+### Updating an existing vault
 
 ```bash
 copier update
 ```
 
-Trae los cambios de la plantilla respetando tus notas. Las respuestas de la primera vez viven en `.copier-answers.yml`.
+Pulls template changes in while leaving your notes alone. The answers from the first run live in `.copier-answers.yml`.
 
-## Preguntas de la plantilla
+## Template questions
 
-| Pregunta | Por defecto | Qué cambia |
+| Question | Default | What it changes |
 |---|---|---|
-| `idioma` | `es` | Nombres de carpeta, plantillas y texto de todas las notas |
-| `nombre_vault` | `Personal` | Cabecera de `Home.md` y de `CLAUDE.md` |
-| `autor` | *(vacío)* | Línea de autoría en `CLAUDE.md` |
-| `sprint_semana` | `2026-W01` | Semana ISO del primer sprint (`YYYY-Wnn`) |
-| `sprint_inicio` / `sprint_fin` | | Fechas del primer sprint |
-| `en_la_nube` | `true` | Avisos sobre tamaño de adjuntos; desaconseja el plugin Git |
-| `tema` | `obsidian` | Tema claro, oscuro o el del sistema |
-| `incluir_transcripciones` | `true` | Carpetas de grabaciones y transcripciones más su guía |
-| `incluir_plugin_git` | `not en_la_nube` | Activa Obsidian Git |
-| `incluir_plugin_ia` | `true` | Activa Claudian (agentes de código dentro de Obsidian) |
-| `incluir_editing_toolbar` | `true` | Activa la barra de edición flotante |
+| `idioma` | `es` | Folder names, templates and the text of every note |
+| `nombre_vault` | `Personal` | Heading of `Home.md` and `CLAUDE.md` |
+| `autor` | *(empty)* | Authorship line in `CLAUDE.md` |
+| `sprint_semana` | `2026-W01` | ISO week of the first sprint (`YYYY-Wnn`) |
+| `sprint_inicio` / `sprint_fin` | | Dates of the first sprint |
+| `en_la_nube` | `true` | Warnings about attachment size; discourages the Git plugin |
+| `tema` | `obsidian` | Light theme, dark theme or match the system |
+| `incluir_transcripciones` | `true` | Recordings and transcripts folders plus their guide |
+| `incluir_plugin_git` | `not en_la_nube` | Enables Obsidian Git |
+| `incluir_plugin_ia` | `true` | Enables the in-vault coding agent plugin |
+| `incluir_editing_toolbar` | `true` | Enables the floating editing toolbar |
+
+The question names are in Spanish because that's the template's own language; the vault they produce is in whichever language you pick.
 
 ## Plugins
 
-La plantilla versiona la **configuración** de los plugins, no su código: unos 10 MB de JavaScript minificado no tienen sitio en un repositorio de notas, y congelarlos significaría quedarse en la versión del día que se hizo el commit.
+The template versions plugin **configuration**, not plugin code: 10 MB of minified JavaScript has no business in a notes repository, and freezing it would pin you to whatever version was current on the day of the commit.
 
-El script `instalar-plugins` resuelve cada id contra el [registro oficial de Obsidian](https://github.com/obsidianmd/obsidian-releases) y descarga `manifest.json`, `main.js` y `styles.css` de la última release de GitHub. Los `data.json` existentes no se tocan.
+The `instalar-plugins` script resolves each id against the [official Obsidian registry](https://github.com/obsidianmd/obsidian-releases) and downloads `manifest.json`, `main.js` and `styles.css` from the latest **stable** GitHub release. Existing `data.json` files are left untouched.
 
-| Plugin | Para qué está aquí |
+| Plugin | Why it's here |
 |---|---|
-| [Kanban](https://github.com/obsidian-community/obsidian-kanban) | Los tableros del Backlog y de cada sprint |
-| [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) | Las consultas que leen las tareas del tablero desde la nota de sprint |
-| [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | Los listados de las notas índice |
-| [Templater](https://github.com/silentvoid13/Templater) | Plantillas con lógica; crea las carpetas de un sprint nuevo |
-| [QuickAdd](https://github.com/chhoumann/quickadd) | El comando *Crear sprint* |
-| [Calendar](https://github.com/liamcain/obsidian-calendar-plugin) | Navegar el diario |
-| [Iconize](https://github.com/florianwoelki/obsidian-iconize) | Los iconos de carpeta (📥 🎯 🌱…) |
-| [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) | Ajustes de temas que lo soportan |
-| [Editing Toolbar](https://github.com/pkm-er/obsidian-editing-toolbar) | Barra de edición flotante *(opcional)* |
-| [Obsidian Git](https://github.com/vinzent03/obsidian-git) | Versionar el vault *(opcional)* |
-| [Claudian](https://github.com/yishentu/claudian) | Agentes de código dentro del vault *(opcional)* |
+| [Kanban](https://github.com/obsidian-community/obsidian-kanban) | The Backlog board and each sprint's board |
+| [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) | The queries that read board tasks from the sprint note |
+| [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | The listings in the index notes |
+| [Templater](https://github.com/silentvoid13/Templater) | Templates with logic; creates a new sprint's folders |
+| [QuickAdd](https://github.com/chhoumann/quickadd) | The *Create sprint* command |
+| [Calendar](https://github.com/liamcain/obsidian-calendar-plugin) | Navigating the journal |
+| [Iconize](https://github.com/florianwoelki/obsidian-iconize) | The folder icons (📥 🎯 🌱…) |
+| [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) | Theme settings, for themes that support it |
+| [Editing Toolbar](https://github.com/pkm-er/obsidian-editing-toolbar) | Floating editing toolbar *(optional)* |
+| [Obsidian Git](https://github.com/vinzent03/obsidian-git) | Versioning the vault *(optional)* |
+| [Claudian](https://github.com/yishentu/claudian) | Coding agents inside the vault *(optional)* |
 
-Se versionan los ajustes de Iconize, Templater, QuickAdd y Calendar. El resto arranca con los suyos por defecto — incluida la barra de Editing Toolbar, cuya configuración es un blob de UI que no aporta nada a una plantilla.
+Settings are versioned for Iconize, Templater, QuickAdd and Calendar. The rest start with their own defaults — including the Editing Toolbar, whose configuration is a UI blob that adds nothing to a template.
 
-## Decisiones de diseño
+## Design decisions
 
-Tres cosas que no son obvias y que conviene no deshacer sin querer:
+Three things that aren't obvious and are worth not undoing by accident:
 
-**La tarea vive en un solo archivo.** El tablero Kanban es la fuente; la nota de sprint la lee con bloques ` ```tasks ` filtrados por ruta. Marcar el checkbox en cualquiera de los dos sitios actualiza el otro, porque solo hay un sitio de verdad.
+**A task lives in exactly one file.** The Kanban board is the source; the sprint note reads it with ` ```tasks ` blocks filtered by path. Ticking the checkbox in either place updates the other, because there is only one real place.
 
-**El estado es la columna, no un campo.** Comprometido, En curso, Bloqueado y Hecho son columnas del tablero. Escribir además `estado::` en el texto crea dos verdades que se separan el primer día que arrastres una tarjeta sin editarla.
+**Status is the column, not a field.** Committed, In progress, Blocked and Done are board columns. Also writing `status::` in the text creates two truths that drift apart the first day you drag a card without editing it.
 
-**Un solo sistema de fechas.** Kanban trae su botón de fecha (`@{...}`) y Tasks usa `📅`. La plantilla usa solo `📅`: con los dos acabas con dos fechas distintas en la misma tarjeta y ninguna consulta que vea las dos.
+**One date system.** Kanban has its own date button (`@{...}`) and Tasks uses `📅`. The template uses `📅` only: with both you end up with two different dates on the same card and no query that sees them both.
 
-## Desarrollo
+## Development
 
 ```bash
-copier copy --data idioma=es --data sprint_semana=2026-W32 . /tmp/prueba-es
-copier copy --data idioma=en --data sprint_semana=2026-W32 . /tmp/prueba-en
+copier copy --data idioma=en --data sprint_semana=2026-W32 . /tmp/test-en
+copier copy --data idioma=es --data sprint_semana=2026-W32 . /tmp/test-es
 ```
 
-Los ficheros con sufijo `.jinja` se renderizan; el resto se copia tal cual. Los nombres de carpeta y de nota se derivan de variables calculadas (`dir_*`, `n_*`, `tpl_*`) declaradas en `copier.yml`, así que para añadir un idioma basta con extender esas variables y los bloques `{% if es %}` de cada nota.
+Files suffixed `.jinja` are rendered; everything else is copied verbatim. Folder and note names come from computed variables (`dir_*`, `n_*`, `tpl_*`) declared in `copier.yml`, so adding a language means extending those variables and the `{% if es %}` blocks inside each note.
 
-Las variables de Obsidian y Templater (`{{title}}`, `{{date}}`, `<% %>`) se protegen de Jinja con `{% set %}` al principio de cada plantilla.
+Obsidian and Templater variables (`{{title}}`, `{{date}}`, `<% %>`) are shielded from Jinja with a `{% set %}` at the top of each template.
 
-## Licencia
+Two encoding details that are load-bearing:
+
+- `instalar-plugins.ps1.jinja` carries a UTF-8 BOM. Without it, PowerShell 5.1 parses the file as ANSI and mangles every accented character. Copier preserves the BOM through rendering.
+- `.gitattributes` forces LF everywhere. A shebang ending in CRLF makes bash fail with `bad interpreter` on macOS and Linux.
+
+## License
 
 MIT.
-
----
-
-## English
-
-A [Copier](https://copier.readthedocs.io) template that generates a ready-to-use Obsidian vault: folder structure, index notes, note templates, Kanban boards, two-week sprints and the configuration for the plugins that make it all work. Available in **Spanish** and **English** — pick the language when generating and folder names, note text and plugin config follow.
-
-```bash
-uv tool install copier
-copier copy gh:antoni-heredia/vault-personal-obsidian-template my-vault
-cd my-vault
-bash "99 Meta/Scripts/instalar-plugins.sh"      # or the .ps1 on Windows
-```
-
-The template versions plugin **settings**, not plugin code: the installer script resolves each plugin id against the official Obsidian registry and pulls the latest GitHub release. Run `copier update` later to pull template changes into an existing vault without touching your notes.
