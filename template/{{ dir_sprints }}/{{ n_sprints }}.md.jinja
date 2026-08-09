@@ -2,21 +2,21 @@
 tags:
   - moc
 ---
-{% if es %}
+{% if is_spanish %}
 # 🏃 Sprints
 
 ## Qué papel juega esto
 
 Los sprints **no son otro sitio donde guardar cosas**. Son una capa de tiempo encima de PARA:
 
-- `{{ dir_proyectos }}` responde **qué** quiero conseguir y **por qué**.
+- `{{ dir_projects }}` responde **qué** quiero conseguir y **por qué**.
 - `{{ dir_sprints }}` responde **qué de todo eso hago en las próximas dos semanas**.
 
 Un sprint no crea trabajo nuevo: *selecciona* trabajo que ya existe en tus proyectos y áreas. Si algo aparece en el sprint pero no está en ningún proyecto, o es un recado suelto de cinco minutos, o te falta un proyecto por crear.
 
 ## La cadencia
 
-**Sprint de 2 semanas**, de lunes a domingo, nombrado por su semana ISO de inicio: `{{ sprint_semana }}` cubre del {{ sprint_inicio }} al {{ sprint_fin }}.
+**Sprint de 2 semanas**, de lunes a domingo, nombrado por su semana ISO de inicio: `{{ sprint_week }}` cubre del {{ sprint_start }} al {{ sprint_end }}.
 
 Dos semanas es el punto dulce para uso personal: una semana se come entera por cualquier imprevisto, y un mes es demasiado tiempo para notar que te has desviado. Si ves que no llegas nunca, el problema casi siempre es de compromiso excesivo, no de duración.
 
@@ -33,10 +33,10 @@ El check diario cabe en la sección *"Las tres de hoy"* de tu nota diaria. No ne
 
 Cada sprint son dos notas:
 
-1. **La nota de sprint** (`{{ sprint_semana }}`) — el objetivo, el compromiso, los impedimentos y la retrospectiva. Es lo que releerás dentro de seis meses.
-2. **El tablero** (`{{ sprint_semana }} {{ suf_tablero }}`) — un Kanban para el día a día. Es donde arrastras tarjetas, no donde piensas.
+1. **La nota de sprint** (`{{ sprint_week }}`) — el objetivo, el compromiso, los impedimentos y la retrospectiva. Es lo que releerás dentro de seis meses.
+2. **El tablero** (`{{ sprint_week }} {{ suffix_board }}`) — un Kanban para el día a día. Es donde arrastras tarjetas, no donde piensas.
 
-Ambas viven en su propia subcarpeta dentro del año: `{{ dir_sprints }}/{{ anio }}/{{ sprint_semana }}/`. En la raíz solo quedan las dos notas permanentes, esta y el [[{{ n_backlog }}]], que es único: la piscina de la que sacas trabajo cada vez que planificas.
+Ambas viven en su propia subcarpeta dentro del año: `{{ dir_sprints }}/{{ year }}/{{ sprint_week }}/`. En la raíz solo quedan las dos notas permanentes, esta y el [[{{ n_backlog }}]], que es único: la piscina de la que sacas trabajo cada vez que planificas.
 
 **Flujo de una tarea:**
 
@@ -45,9 +45,9 @@ Inbox o proyecto
       ↓
 [[{{ n_backlog }}]] · "Sin refinar" → "Listo para un sprint"
       ↓ (planificación del lunes)
-[[{{ sprint_semana }} {{ suf_tablero }}]] · "Comprometido" → "En curso" → "Hecho"
+[[{{ sprint_week }} {{ suffix_board }}]] · "Comprometido" → "En curso" → "Hecho"
       ↓ (lectura automática con Tasks)
-[[{{ sprint_semana }}]] · secciones "Compromiso" y "Cierre" actualizadas
+[[{{ sprint_week }}]] · secciones "Compromiso" y "Cierre" actualizadas
 ```
 
 - **El Backlog** es donde viven *todas* las tareas sin asignar — hoy, algún día, sin refinar.
@@ -61,7 +61,7 @@ La tarea existe en un solo archivo. La nota la consulta, no la copia.
 Una tarjeta del tablero es una línea, y opcionalmente un cuerpo debajo (Shift+Enter dentro de la tarjeta):
 
 ```markdown
-- [ ] Escribir el guion del vídeo [[Proyecto Canal]] 📅 {{ sprint_fin }} ⏫
+- [ ] Escribir el guion del vídeo [[Proyecto Canal]] 📅 {{ sprint_end }} ⏫
       Enfoque: los tres errores, no el tutorial completo.
       Hecho cuando: hay un borrador que se puede grabar de un tirón.
 ```
@@ -105,7 +105,7 @@ SORT inicio DESC
 
 *(Requiere el plugin Dataview.)*
 
-- [[{{ sprint_semana }}|Sprint {{ sprint_semana }}]] — actual
+- [[{{ sprint_week }}|Sprint {{ sprint_week }}]] — actual
 
 ← [[Home]]
 {% else %}
@@ -115,14 +115,14 @@ SORT inicio DESC
 
 Sprints are **not another place to store things**. They're a time layer on top of PARA:
 
-- `{{ dir_proyectos }}` answers **what** you want to achieve and **why**.
+- `{{ dir_projects }}` answers **what** you want to achieve and **why**.
 - `{{ dir_sprints }}` answers **which part of that you're doing in the next two weeks**.
 
 A sprint doesn't create new work: it *selects* work that already exists in your projects and areas. If something shows up in the sprint but isn't in any project, it's either a five-minute errand or you're missing a project.
 
 ## The cadence
 
-**Two-week sprint**, Monday to Sunday, named after its starting ISO week: `{{ sprint_semana }}` covers {{ sprint_inicio }} to {{ sprint_fin }}.
+**Two-week sprint**, Monday to Sunday, named after its starting ISO week: `{{ sprint_week }}` covers {{ sprint_start }} to {{ sprint_end }}.
 
 Two weeks is the sweet spot for personal use: one week gets eaten whole by any surprise, and a month is too long to notice you've drifted. If you never manage to finish, the problem is almost always over-commitment, not duration.
 
@@ -139,10 +139,10 @@ The daily check-in fits in the *"Today's three"* section of your daily note. It 
 
 Each sprint is two notes:
 
-1. **The sprint note** (`{{ sprint_semana }}`) — the goal, the commitment, the impediments and the retro. This is what you'll reread in six months.
-2. **The board** (`{{ sprint_semana }} {{ suf_tablero }}`) — a Kanban for day-to-day work. It's where you drag cards, not where you think.
+1. **The sprint note** (`{{ sprint_week }}`) — the goal, the commitment, the impediments and the retro. This is what you'll reread in six months.
+2. **The board** (`{{ sprint_week }} {{ suffix_board }}`) — a Kanban for day-to-day work. It's where you drag cards, not where you think.
 
-Both live in their own subfolder inside the year: `{{ dir_sprints }}/{{ anio }}/{{ sprint_semana }}/`. Only the two permanent notes stay at the root: this one and the [[{{ n_backlog }}]], which is a single pool you pull work from every time you plan.
+Both live in their own subfolder inside the year: `{{ dir_sprints }}/{{ year }}/{{ sprint_week }}/`. Only the two permanent notes stay at the root: this one and the [[{{ n_backlog }}]], which is a single pool you pull work from every time you plan.
 
 **A task's journey:**
 
@@ -151,9 +151,9 @@ Inbox or project
       ↓
 [[{{ n_backlog }}]] · "Unrefined" → "Ready for a sprint"
       ↓ (Monday planning)
-[[{{ sprint_semana }} {{ suf_tablero }}]] · "Committed" → "In progress" → "Done"
+[[{{ sprint_week }} {{ suffix_board }}]] · "Committed" → "In progress" → "Done"
       ↓ (read automatically by Tasks)
-[[{{ sprint_semana }}]] · "Commitment" and "Close" sections updated
+[[{{ sprint_week }}]] · "Commitment" and "Close" sections updated
 ```
 
 - **The Backlog** is where *all* unassigned tasks live — now, someday, unrefined.
@@ -167,7 +167,7 @@ The task exists in exactly one file. The note queries it, it doesn't copy it.
 A board card is one line, and optionally a body underneath (Shift+Enter inside the card):
 
 ```markdown
-- [ ] Write the video script [[Channel Project]] 📅 {{ sprint_fin }} ⏫
+- [ ] Write the video script [[Channel Project]] 📅 {{ sprint_end }} ⏫
       Angle: the three mistakes, not the full tutorial.
       Done when: there's a draft that can be recorded in one take.
 ```
@@ -211,7 +211,7 @@ SORT start DESC
 
 *(Requires the Dataview plugin.)*
 
-- [[{{ sprint_semana }}|Sprint {{ sprint_semana }}]] — current
+- [[{{ sprint_week }}|Sprint {{ sprint_week }}]] — current
 
 ← [[Home]]
 {% endif %}

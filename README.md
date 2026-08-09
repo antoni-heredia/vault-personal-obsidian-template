@@ -65,19 +65,17 @@ Pulls template changes in while leaving your notes alone. The answers from the f
 
 | Question | Default | What it changes |
 |---|---|---|
-| `idioma` | `es` | Folder names, templates and the text of every note |
-| `nombre_vault` | `Personal` | Heading of `Home.md` and `CLAUDE.md` |
-| `autor` | *(empty)* | Authorship line in `CLAUDE.md` |
-| `sprint_semana` | `2026-W01` | ISO week of the first sprint (`YYYY-Wnn`) |
-| `sprint_inicio` / `sprint_fin` | | Dates of the first sprint |
-| `en_la_nube` | `true` | Warnings about attachment size; discourages the Git plugin |
-| `tema` | `obsidian` | Light theme, dark theme or match the system |
-| `incluir_transcripciones` | `true` | Recordings and transcripts folders plus their guide |
-| `incluir_plugin_git` | `not en_la_nube` | Enables Obsidian Git |
-| `incluir_plugin_ia` | `true` | Enables the in-vault coding agent plugin |
-| `incluir_editing_toolbar` | `true` | Enables the floating editing toolbar |
-
-The question names are in Spanish because that's the template's own language; the vault they produce is in whichever language you pick.
+| `language` | `en` | Folder names, templates and the text of every note |
+| `vault_name` | `Personal` | Heading of `Home.md` and `CLAUDE.md` |
+| `author` | *(empty)* | Authorship line in `CLAUDE.md` |
+| `sprint_week` | `2026-W01` | ISO week of the first sprint (`YYYY-Wnn`) |
+| `sprint_start` / `sprint_end` | | Dates of the first sprint |
+| `cloud_synced` | `true` | Warnings about attachment size; discourages the Git plugin |
+| `theme` | `obsidian` | Light theme, dark theme or match the system |
+| `include_transcripts` | `true` | Recordings and transcripts folders plus their guide |
+| `include_git_plugin` | `not cloud_synced` | Enables Obsidian Git |
+| `include_ai_plugin` | `true` | Enables the in-vault coding agent plugin |
+| `include_editing_toolbar` | `true` | Enables the floating editing toolbar |
 
 ## Plugins
 
@@ -114,11 +112,11 @@ Three things that aren't obvious and are worth not undoing by accident:
 ## Development
 
 ```bash
-copier copy --data idioma=en --data sprint_semana=2026-W32 . /tmp/test-en
-copier copy --data idioma=es --data sprint_semana=2026-W32 . /tmp/test-es
+copier copy --data language=en --data sprint_week=2026-W32 . /tmp/test-en
+copier copy --data language=es --data sprint_week=2026-W32 . /tmp/test-es
 ```
 
-Files suffixed `.jinja` are rendered; everything else is copied verbatim. Folder and note names come from computed variables (`dir_*`, `n_*`, `tpl_*`) declared in `copier.yml`, so adding a language means extending those variables and the `{% if es %}` blocks inside each note.
+Files suffixed `.jinja` are rendered; everything else is copied verbatim. Folder and note names come from computed variables (`dir_*`, `n_*`, `tpl_*`) declared in `copier.yml`, so adding a language means extending those variables and the `{% if is_spanish %}` blocks inside each note.
 
 Obsidian and Templater variables (`{{title}}`, `{{date}}`, `<% %>`) are shielded from Jinja with a `{% set %}` at the top of each template.
 

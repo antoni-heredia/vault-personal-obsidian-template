@@ -2,12 +2,12 @@
   "choices": [
     {
       "id": "9bf44f03-8a56-4f1c-b55a-2b9741673cfe",
-      "name": "{% if es %}Crear sprint{% else %}Create sprint{% endif %}",
+      "name": "{% if is_spanish %}Crear sprint{% else %}Create sprint{% endif %}",
       "type": "Macro",
       "command": true,
       "runOnStartup": false,
       "macro": {
-        "name": "{% if es %}Crear sprint{% else %}Create sprint{% endif %}",
+        "name": "{% if is_spanish %}Crear sprint{% else %}Create sprint{% endif %}",
         "id": "50c63fa3-573b-4e59-92c3-65d26ec355d4",
         "commands": [
           {
@@ -28,7 +28,7 @@
   "templateFolderLauncherRow": "bottom",
   "devMode": false,
   "templateFolderPaths": [
-    "{{ dir_meta }}/{{ dir_plantillas }}"
+    "{{ dir_meta }}/{{ dir_templates }}"
   ],
   "announceUpdates": "major",
   "globalVariables": {},

@@ -3,10 +3,10 @@
 kanban-plugin: board
 
 ---
-{% if es %}
+{% if is_spanish %}
 ## 📋 Comprometido
 
-- [ ] Verbo + resultado [[Proyecto de origen]] 📅 {{ anio }}-01-01 ⏫
+- [ ] Verbo + resultado [[Proyecto de origen]] 📅 {{ year }}-01-01 ⏫
 - [ ] Solo lo que cabe de verdad. Shift+Enter dentro de la tarjeta para el contexto y el "hecho cuando"
 
 
@@ -26,7 +26,7 @@ kanban-plugin: board
 {% else %}
 ## 📋 Committed
 
-- [ ] Verb + outcome [[Originating project]] 📅 {{ anio }}-01-01 ⏫
+- [ ] Verb + outcome [[Originating project]] 📅 {{ year }}-01-01 ⏫
 - [ ] Only what actually fits. Shift+Enter inside the card for context and the "done when"
 
 

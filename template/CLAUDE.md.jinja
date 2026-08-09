@@ -1,7 +1,7 @@
-{% if es -%}
-# Vault de Obsidian — {{ nombre_vault }}
+{% if is_spanish -%}
+# Vault de Obsidian — {{ vault_name }}
 
-Vault de notas personales en español{% if autor %}, de {{ autor }}{% endif %}. No es un proyecto de código: no hay build, tests ni dependencias. Todo son archivos markdown.
+Vault de notas personales en español{% if author %}, de {{ author }}{% endif %}. No es un proyecto de código: no hay build, tests ni dependencias. Todo son archivos markdown.
 
 Escribe siempre en **español (es-ES)**.
 
@@ -10,40 +10,40 @@ Escribe siempre en **español (es-ES)**.
 | Carpeta | Qué va dentro |
 |---|---|
 | `{{ dir_inbox }}` | Captura sin clasificar. Se vacía en la revisión semanal |
-| `{{ dir_proyectos }}` | Esfuerzos con fecha de fin y resultado concreto |
+| `{{ dir_projects }}` | Esfuerzos con fecha de fin y resultado concreto |
 | `{{ dir_areas }}` | Responsabilidades continuas, sin fecha de fin |
-| `{{ dir_recursos }}` | Material de referencia y notas de lectura |
-| `{{ dir_archivo }}` | Lo inactivo. Nunca se borra, se archiva |
-| `{{ dir_notas }}` | Notas permanentes atómicas estilo Zettelkasten |
-| `{{ dir_diario }}` | Notas diarias en `YYYY/YYYY-MM-DD.md` |
-| `{{ dir_sprints }}` | Sprints de 2 semanas en `YYYY/YYYY-Wnn/`, nombrados por semana ISO (`{{ anio }}/{{ sprint_semana }}/{{ sprint_semana }}.md` y tablero). `Sprints.md` y `{{ n_backlog }}.md` en la raíz |
-| `{{ dir_meta }}` | Plantillas, adjuntos{% if incluir_transcripciones %}, grabaciones, transcripciones{% endif %} y scripts |
+| `{{ dir_resources }}` | Material de referencia y notas de lectura |
+| `{{ dir_archive }}` | Lo inactivo. Nunca se borra, se archiva |
+| `{{ dir_notes }}` | Notas permanentes atómicas estilo Zettelkasten |
+| `{{ dir_journal }}` | Notas diarias en `YYYY/YYYY-MM-DD.md` |
+| `{{ dir_sprints }}` | Sprints de 2 semanas en `YYYY/YYYY-Wnn/`, nombrados por semana ISO (`{{ year }}/{{ sprint_week }}/{{ sprint_week }}.md` y tablero). `Sprints.md` y `{{ n_backlog }}.md` en la raíz |
+| `{{ dir_meta }}` | Plantillas, adjuntos{% if include_transcripts %}, grabaciones, transcripciones{% endif %} y scripts |
 
-Es un híbrido: PARA para lo accionable (`01`–`04`), Zettelkasten para el conocimiento (`{{ dir_notas }}`), y una capa de tiempo encima (`06`–`07`).
+Es un híbrido: PARA para lo accionable (`01`–`04`), Zettelkasten para el conocimiento (`{{ dir_notes }}`), y una capa de tiempo encima (`06`–`07`).
 
 ## Convenciones
 
-- **Nombres de carpeta sin acentos ni eñes** (`{{ dir_areas }}`, no `02 Áreas`){% if en_la_nube %}: el vault vive en una carpeta sincronizada en la nube y se sincroniza entre dispositivos{% endif %}. Dentro de las notas sí se escribe con acentos normales.
+- **Nombres de carpeta sin acentos ni eñes** (`{{ dir_areas }}`, no `02 Áreas`){% if cloud_synced %}: el vault vive en una carpeta sincronizada en la nube y se sincroniza entre dispositivos{% endif %}. Dentro de las notas sí se escribe con acentos normales.
 - **Enlaces wiki** `[[nota]]`, en formato más corto posible. Nunca markdown links entre notas.
 - **Frontmatter YAML** en toda nota nueva, con al menos `tags`.
 - **Fechas** siempre `YYYY-MM-DD`. Nada de fechas relativas ("la semana que viene") en el contenido de las notas: conviértelas a fecha absoluta.
-- **Adjuntos** a `{{ dir_meta }}/{{ dir_adjuntos }}`.
-- Las notas índice de cada carpeta se llaman igual que la carpeta sin el número (`{{ dir_proyectos[3:] }}.md` en `{{ dir_proyectos }}`) y terminan con un enlace `← [[Home]]`.
+- **Adjuntos** a `{{ dir_meta }}/{{ dir_attachments }}`.
+- Las notas índice de cada carpeta se llaman igual que la carpeta sin el número (`{{ dir_projects[3:] }}.md` en `{{ dir_projects }}`) y terminan con un enlace `← [[Home]]`.
 
 ## Plantillas
 
-Están en `{{ dir_meta }}/{{ dir_plantillas }}`. Al crear una nota nueva de un tipo conocido, **usa la plantilla correspondiente** en lugar de inventarte la estructura:
+Están en `{{ dir_meta }}/{{ dir_templates }}`. Al crear una nota nueva de un tipo conocido, **usa la plantilla correspondiente** en lugar de inventarte la estructura:
 
-`{{ tpl_diaria }}` · `{{ tpl_proyecto }}` · `{{ tpl_area }}` · `{{ tpl_lectura }}` · `{{ tpl_permanente }}` · `{{ tpl_reunion }}` · `{{ tpl_revision }}` · `{{ tpl_sprint }}` · `{{ tpl_tablero }}`
+`{{ tpl_daily }}` · `{{ tpl_project }}` · `{{ tpl_area }}` · `{{ tpl_reading }}` · `{{ tpl_permanent }}` · `{{ tpl_meeting }}` · `{{ tpl_review }}` · `{{ tpl_sprint }}` · `{{ tpl_board }}`
 
 Para crear un nuevo sprint hay dos caminos:
 
 - **QuickAdd** → comando *Crear sprint*. Calcula la siguiente semana (+2) a partir del último sprint existente y crea carpeta, nota y tablero de una vez.
-- **Templater** → *Open insert template modal* → *{{ tpl_nuevo_sprint }}*, y escribe la semana ISO (`{{ sprint_semana }}`). Crea las carpetas y te dice qué plantillas insertar.
+- **Templater** → *Open insert template modal* → *{{ tpl_new_sprint }}*, y escribe la semana ISO (`{{ sprint_week }}`). Crea las carpetas y te dice qué plantillas insertar.
 
 {% raw %}Para otras plantillas, rellena manualmente: quita el texto en cursiva de instrucciones — son guías para el humano, no contenido. Sustituye las variables `{{title}}`, `{{date}}` y `{{time}}` por valores reales.{% endraw %}
 
-Los tableros Kanban (`{{ n_backlog }}.md`, `* {{ suf_tablero }}.md`) llevan frontmatter `kanban-plugin: board` y un bloque `%% kanban:settings %%` al final. **No los edites como markdown normal sin conservar esa estructura** o el plugin deja de reconocerlos. Dentro de un tablero solo van tarjetas: **nada de bloques ```tasks o ```dataview**, que rompen el formato del plugin. Las consultas van en la nota de sprint.
+Los tableros Kanban (`{{ n_backlog }}.md`, `* {{ suffix_board }}.md`) llevan frontmatter `kanban-plugin: board` y un bloque `%% kanban:settings %%` al final. **No los edites como markdown normal sin conservar esa estructura** o el plugin deja de reconocerlos. Dentro de un tablero solo van tarjetas: **nada de bloques ```tasks o ```dataview**, que rompen el formato del plugin. Las consultas van en la nota de sprint.
 
 ## Tareas
 
@@ -51,21 +51,21 @@ Formato de tarjeta: `- [ ] Verbo + resultado [[Proyecto]] 📅 YYYY-MM-DD ⏫`, 
 
 - Los emojis son sintaxis del plugin **Tasks**: `📅` vencimiento, `⏫`/`🔽` prioridad, `✅` cierre (lo pone él). No uses el botón de fecha de Kanban (`@{...}`): dos sistemas de fechas en la misma línea y ninguna consulta que vea las dos.
 - **El estado es la columna del tablero, no un campo.** No escribas `estado::` en una tarea.
-- La nota de sprint **no lista las tareas**: las lee del tablero con bloques ```tasks filtrados por `path includes <sprint> {{ suf_tablero }}`. Fuente única.
+- La nota de sprint **no lista las tareas**: las lee del tablero con bloques ```tasks filtrados por `path includes <sprint> {{ suffix_board }}`. Fuente única.
 
-## Notas permanentes (`{{ dir_notas }}`)
+## Notas permanentes (`{{ dir_notes }}`)
 
 Al crear una:
 
 1. Una nota, una idea. Si hace falta un "y" en el título, son dos notas.
 2. Título en forma de **afirmación**, no de tema: *"El interés compuesto premia el tiempo, no la cantidad"*, no *"Interés compuesto"*.
 3. Mínimo dos enlaces salientes, cada uno con una frase explicando **por qué** se conecta.
-{% if incluir_transcripciones %}
+{% if include_transcripts %}
 ## Transcripciones
 
-`{{ dir_meta }}/{{ dir_grabaciones }}` (audio) → transcripción → `{{ dir_meta }}/{{ dir_transcripciones }}` (markdown) → nota.
+`{{ dir_meta }}/{{ dir_recordings }}` (audio) → transcripción → `{{ dir_meta }}/{{ dir_transcripts }}` (markdown) → nota.
 
-El detalle de herramientas y decisiones está en `{{ dir_recursos }}/{{ n_guia_audio }}.md`.
+El detalle de herramientas y decisiones está en `{{ dir_resources }}/{{ n_audio_guide }}.md`.
 
 Al convertir una transcripción en nota:
 
@@ -78,9 +78,9 @@ Al convertir una transcripción en nota:
 
 Si creas notas nuevas, enlázalas desde la nota índice de su carpeta o desde `Home.md`. Una nota que no está enlazada desde ningún sitio se pierde.
 {%- else -%}
-# Obsidian vault — {{ nombre_vault }}
+# Obsidian vault — {{ vault_name }}
 
-Personal note vault{% if autor %} belonging to {{ autor }}{% endif %}. This is not a code project: no build, no tests, no dependencies. Everything is markdown files.
+Personal note vault{% if author %} belonging to {{ author }}{% endif %}. This is not a code project: no build, no tests, no dependencies. Everything is markdown files.
 
 Always write in **English**.
 
@@ -89,40 +89,40 @@ Always write in **English**.
 | Folder | What goes in it |
 |---|---|
 | `{{ dir_inbox }}` | Unsorted capture. Emptied during the weekly review |
-| `{{ dir_proyectos }}` | Efforts with an end date and a concrete outcome |
+| `{{ dir_projects }}` | Efforts with an end date and a concrete outcome |
 | `{{ dir_areas }}` | Ongoing responsibilities, no end date |
-| `{{ dir_recursos }}` | Reference material and reading notes |
-| `{{ dir_archivo }}` | The inactive stuff. Never deleted, archived |
-| `{{ dir_notas }}` | Atomic permanent notes, Zettelkasten style |
-| `{{ dir_diario }}` | Daily notes at `YYYY/YYYY-MM-DD.md` |
-| `{{ dir_sprints }}` | Two-week sprints at `YYYY/YYYY-Wnn/`, named after the ISO week (`{{ anio }}/{{ sprint_semana }}/{{ sprint_semana }}.md` plus board). `Sprints.md` and `{{ n_backlog }}.md` live at the root |
-| `{{ dir_meta }}` | Templates, attachments{% if incluir_transcripciones %}, recordings, transcripts{% endif %} and scripts |
+| `{{ dir_resources }}` | Reference material and reading notes |
+| `{{ dir_archive }}` | The inactive stuff. Never deleted, archived |
+| `{{ dir_notes }}` | Atomic permanent notes, Zettelkasten style |
+| `{{ dir_journal }}` | Daily notes at `YYYY/YYYY-MM-DD.md` |
+| `{{ dir_sprints }}` | Two-week sprints at `YYYY/YYYY-Wnn/`, named after the ISO week (`{{ year }}/{{ sprint_week }}/{{ sprint_week }}.md` plus board). `Sprints.md` and `{{ n_backlog }}.md` live at the root |
+| `{{ dir_meta }}` | Templates, attachments{% if include_transcripts %}, recordings, transcripts{% endif %} and scripts |
 
-It is a hybrid: PARA for the actionable part (`01`–`04`), Zettelkasten for knowledge (`{{ dir_notas }}`), and a time layer on top (`06`–`07`).
+It is a hybrid: PARA for the actionable part (`01`–`04`), Zettelkasten for knowledge (`{{ dir_notes }}`), and a time layer on top (`06`–`07`).
 
 ## Conventions
 
 - **Wiki links** `[[note]]`, in the shortest possible form. Never markdown links between notes.
 - **YAML frontmatter** on every new note, with at least `tags`.
 - **Dates** always `YYYY-MM-DD`. No relative dates ("next week") inside note content: convert them to absolute dates.
-- **Attachments** go to `{{ dir_meta }}/{{ dir_adjuntos }}`.
-- Each folder's index note is named after the folder without the number (`{{ dir_proyectos[3:] }}.md` inside `{{ dir_proyectos }}`) and ends with a `← [[Home]]` link.
-{% if en_la_nube %}- The vault lives inside a cloud-synced folder, so keep heavy binaries out of it.
+- **Attachments** go to `{{ dir_meta }}/{{ dir_attachments }}`.
+- Each folder's index note is named after the folder without the number (`{{ dir_projects[3:] }}.md` inside `{{ dir_projects }}`) and ends with a `← [[Home]]` link.
+{% if cloud_synced %}- The vault lives inside a cloud-synced folder, so keep heavy binaries out of it.
 {% endif %}
 ## Templates
 
-They live in `{{ dir_meta }}/{{ dir_plantillas }}`. When creating a new note of a known type, **use the matching template** instead of inventing the structure:
+They live in `{{ dir_meta }}/{{ dir_templates }}`. When creating a new note of a known type, **use the matching template** instead of inventing the structure:
 
-`{{ tpl_diaria }}` · `{{ tpl_proyecto }}` · `{{ tpl_area }}` · `{{ tpl_lectura }}` · `{{ tpl_permanente }}` · `{{ tpl_reunion }}` · `{{ tpl_revision }}` · `{{ tpl_sprint }}` · `{{ tpl_tablero }}`
+`{{ tpl_daily }}` · `{{ tpl_project }}` · `{{ tpl_area }}` · `{{ tpl_reading }}` · `{{ tpl_permanent }}` · `{{ tpl_meeting }}` · `{{ tpl_review }}` · `{{ tpl_sprint }}` · `{{ tpl_board }}`
 
 To create a new sprint there are two paths:
 
 - **QuickAdd** → *Create sprint* command. Works out the next week (+2) from the latest existing sprint and creates folder, note and board in one go.
-- **Templater** → *Open insert template modal* → *{{ tpl_nuevo_sprint }}*, then type the ISO week (`{{ sprint_semana }}`). It creates the folders and tells you which templates to insert.
+- **Templater** → *Open insert template modal* → *{{ tpl_new_sprint }}*, then type the ISO week (`{{ sprint_week }}`). It creates the folders and tells you which templates to insert.
 
 {% raw %}For the other templates, fill them in by hand: strip the italic instruction text — it is guidance for the human, not content. Replace the `{{title}}`, `{{date}}` and `{{time}}` variables with real values.{% endraw %}
 
-Kanban boards (`{{ n_backlog }}.md`, `* {{ suf_tablero }}.md`) carry `kanban-plugin: board` frontmatter and a `%% kanban:settings %%` block at the end. **Do not edit them as plain markdown without preserving that structure** or the plugin stops recognising them. A board holds cards only: **no ```tasks or ```dataview blocks**, they break the plugin's format. Queries belong in the sprint note.
+Kanban boards (`{{ n_backlog }}.md`, `* {{ suffix_board }}.md`) carry `kanban-plugin: board` frontmatter and a `%% kanban:settings %%` block at the end. **Do not edit them as plain markdown without preserving that structure** or the plugin stops recognising them. A board holds cards only: **no ```tasks or ```dataview blocks**, they break the plugin's format. Queries belong in the sprint note.
 
 ## Tasks
 
@@ -130,21 +130,21 @@ Card format: `- [ ] Verb + outcome [[Project]] 📅 YYYY-MM-DD ⏫`, with the co
 
 - The emoji are **Tasks** plugin syntax: `📅` due, `⏫`/`🔽` priority, `✅` done (the plugin adds it). Do not use Kanban's own date button (`@{...}`): two date systems on the same line and no query that sees both.
 - **Status is the board column, not a field.** Never write `status::` on a task.
-- The sprint note **does not list tasks**: it reads them from the board with ```tasks blocks filtered by `path includes <sprint> {{ suf_tablero }}`. Single source.
+- The sprint note **does not list tasks**: it reads them from the board with ```tasks blocks filtered by `path includes <sprint> {{ suffix_board }}`. Single source.
 
-## Permanent notes (`{{ dir_notas }}`)
+## Permanent notes (`{{ dir_notes }}`)
 
 When creating one:
 
 1. One note, one idea. If the title needs an "and", it is two notes.
 2. Title as a **claim**, not a topic: *"Compound interest rewards time, not amount"*, not *"Compound interest"*.
 3. At least two outgoing links, each with one sentence explaining **why** it connects.
-{% if incluir_transcripciones %}
+{% if include_transcripts %}
 ## Transcripts
 
-`{{ dir_meta }}/{{ dir_grabaciones }}` (audio) → transcript → `{{ dir_meta }}/{{ dir_transcripciones }}` (markdown) → note.
+`{{ dir_meta }}/{{ dir_recordings }}` (audio) → transcript → `{{ dir_meta }}/{{ dir_transcripts }}` (markdown) → note.
 
-Tooling and trade-offs are documented in `{{ dir_recursos }}/{{ n_guia_audio }}.md`.
+Tooling and trade-offs are documented in `{{ dir_resources }}/{{ n_audio_guide }}.md`.
 
 When turning a transcript into a note:
 

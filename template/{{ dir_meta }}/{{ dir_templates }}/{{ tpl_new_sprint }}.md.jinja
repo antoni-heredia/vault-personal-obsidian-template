@@ -1,5 +1,5 @@
 <%
-{% if es %}let weekName = await tp.system.prompt("Nombre del sprint (ej: {{ sprint_semana }})");
+{% if is_spanish %}let weekName = await tp.system.prompt("Nombre del sprint (ej: {{ sprint_week }})");
 if (!weekName) {
   tR = "Cancelado";
 } else {
@@ -14,11 +14,11 @@ if (!weekName) {
     if (!tp.app.vault.getAbstractFileByPath(weekPath)) {
       await tp.app.vault.createFolder(weekPath);
     }
-    tR = "✅ Carpetas creadas:\n" + weekPath + "\n\nAhora:\n1. Abre {{ tpl_sprint }} y crea " + weekName + ".md\n2. Abre {{ tpl_tablero }} y crea " + weekName + " {{ suf_tablero }}.md\n\nAmbos en la carpeta que se acaba de crear.";
+    tR = "✅ Carpetas creadas:\n" + weekPath + "\n\nAhora:\n1. Abre {{ tpl_sprint }} y crea " + weekName + ".md\n2. Abre {{ tpl_board }} y crea " + weekName + " {{ suffix_board }}.md\n\nAmbos en la carpeta que se acaba de crear.";
   } catch (error) {
     tR = "❌ Error: " + error.message;
   }
-}{% else %}let weekName = await tp.system.prompt("Sprint name (e.g. {{ sprint_semana }})");
+}{% else %}let weekName = await tp.system.prompt("Sprint name (e.g. {{ sprint_week }})");
 if (!weekName) {
   tR = "Cancelled";
 } else {
@@ -33,7 +33,7 @@ if (!weekName) {
     if (!tp.app.vault.getAbstractFileByPath(weekPath)) {
       await tp.app.vault.createFolder(weekPath);
     }
-    tR = "✅ Folders created:\n" + weekPath + "\n\nNow:\n1. Open {{ tpl_sprint }} and create " + weekName + ".md\n2. Open {{ tpl_tablero }} and create " + weekName + " {{ suf_tablero }}.md\n\nBoth inside the folder that was just created.";
+    tR = "✅ Folders created:\n" + weekPath + "\n\nNow:\n1. Open {{ tpl_sprint }} and create " + weekName + ".md\n2. Open {{ tpl_board }} and create " + weekName + " {{ suffix_board }}.md\n\nBoth inside the folder that was just created.";
   } catch (error) {
     tR = "❌ Error: " + error.message;
   }

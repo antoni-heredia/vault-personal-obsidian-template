@@ -1,10 +1,10 @@
-{% if es %}// Crea automáticamente el siguiente sprint (+2 semanas sobre el último que exista).
+{% if is_spanish %}// Crea automáticamente el siguiente sprint (+2 semanas sobre el último que exista).
 // Uso: QuickAdd -> Macro -> Script Command -> crear-sprint.js
 {% else %}// Automatically creates the next sprint (+2 weeks over the latest existing one).
 // Usage: QuickAdd -> Macro -> Script Command -> crear-sprint.js
 {% endif %}
 const SPRINTS_ROOT = "{{ dir_sprints }}";
-const BOARD_SUFFIX = "{{ suf_tablero }}";
+const BOARD_SUFFIX = "{{ suffix_board }}";
 const BACKLOG = "{{ n_backlog }}";
 const SPRINTS_INDEX = "{{ n_sprints }}";
 
@@ -15,7 +15,7 @@ function sprintNote(name, previous) {
   return `---
 tags:
   - sprint
-{% if es %}estado: planificando
+{% if is_spanish %}estado: planificando
 inicio:
 fin:
 objetivo:
@@ -31,7 +31,7 @@ completed:{% endif %}
 ---
 
 # Sprint ${name}
-{% if es %}
+{% if is_spanish %}
 **Del** \`inicio\` **al** \`fin\` · Tablero: [[${name} ${BOARD_SUFFIX}]]
 
 ## 🎯 Objetivo del sprint
@@ -162,7 +162,7 @@ function boardNote() {
 kanban-plugin: board
 
 ---
-{% if es %}
+{% if is_spanish %}
 ## 📋 Comprometido
 
 
@@ -204,7 +204,7 @@ kanban-plugin: board
 `;
 }
 
-{% if es %}// Semanas ISO de un año: 52, o 53 si el 1 de enero (o el 31 de diciembre en
+{% if is_spanish %}// Semanas ISO de un año: 52, o 53 si el 1 de enero (o el 31 de diciembre en
 // bisiesto) cae en jueves.
 {% else %}// ISO weeks in a year: 52, or 53 when 1 January (or 31 December in a leap
 // year) falls on a Thursday.
@@ -218,7 +218,7 @@ async function crearSprint() {
   try {
     const base = vault.getAbstractFileByPath(SPRINTS_ROOT);
     if (!base || !base.children) {
-{% if es %}      new Notice(`❌ Carpeta ${SPRINTS_ROOT} no encontrada`);
+{% if is_spanish %}      new Notice(`❌ Carpeta ${SPRINTS_ROOT} no encontrada`);
 {% else %}      new Notice(`❌ Folder ${SPRINTS_ROOT} not found`);
 {% endif %}      return;
     }
@@ -234,7 +234,7 @@ async function crearSprint() {
     }
 
     if (found.length === 0) {
-{% if es %}      new Notice("❌ No hay sprints existentes. Crea el primero a mano.");
+{% if is_spanish %}      new Notice("❌ No hay sprints existentes. Crea el primero a mano.");
 {% else %}      new Notice("❌ No existing sprints. Create the first one by hand.");
 {% endif %}      return;
     }
@@ -260,7 +260,7 @@ async function crearSprint() {
     }
 
     if (vault.getAbstractFileByPath(sprintPath)) {
-{% if es %}      new Notice(`⚠️ El sprint ${next} ya existe`);
+{% if is_spanish %}      new Notice(`⚠️ El sprint ${next} ya existe`);
 {% else %}      new Notice(`⚠️ Sprint ${next} already exists`);
 {% endif %}      return;
     }
@@ -269,7 +269,7 @@ async function crearSprint() {
     await vault.create(`${sprintPath}/${next}.md`, sprintNote(next, last));
     await vault.create(`${sprintPath}/${next} ${BOARD_SUFFIX}.md`, boardNote());
 
-{% if es %}    new Notice(`✅ Sprint ${next} creado`);
+{% if is_spanish %}    new Notice(`✅ Sprint ${next} creado`);
 {% else %}    new Notice(`✅ Sprint ${next} created`);
 {% endif %}  } catch (error) {
     new Notice(`❌ Error: ${error.message}`);

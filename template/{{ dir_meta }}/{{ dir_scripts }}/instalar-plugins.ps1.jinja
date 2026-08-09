@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-{% if es %}    Descarga los plugins de la comunidad declarados en .obsidian/community-plugins.json.
+{% if is_spanish %}    Descarga los plugins de la comunidad declarados en .obsidian/community-plugins.json.
 .DESCRIPTION
     El vault versiona la configuración de los plugins (data.json), no su código.
     Este script resuelve cada id contra el registro oficial de Obsidian y baja
@@ -17,11 +17,11 @@
     Existing data.json files are NOT touched.
 {% endif %}
 .PARAMETER Force
-{% if es %}    Vuelve a descargar aunque el plugin ya esté instalado.
+{% if is_spanish %}    Vuelve a descargar aunque el plugin ya esté instalado.
 {% else %}    Re-download even if the plugin is already installed.
 {% endif %}
 .PARAMETER IncludePrerelease
-{% if es %}    Acepta también alphas, betas y release candidates.
+{% if is_spanish %}    Acepta también alphas, betas y release candidates.
 {% else %}    Also accept alphas, betas and release candidates.
 {% endif %}#>
 [CmdletBinding()]
@@ -45,18 +45,18 @@ $prereleasePattern = 'alpha|beta|rc\d|canary|insider|preview'
 Write-Host "Vault: $vaultRoot" -ForegroundColor DarkGray
 
 if (-not (Test-Path $listFile)) {
-{% if es %}    throw "No se encuentra $listFile. ¿Seguro que este script está en <vault>/{{ dir_meta }}/{{ dir_scripts }}?"
+{% if is_spanish %}    throw "No se encuentra $listFile. ¿Seguro que este script está en <vault>/{{ dir_meta }}/{{ dir_scripts }}?"
 {% else %}    throw "Cannot find $listFile. Is this script inside <vault>/{{ dir_meta }}/{{ dir_scripts }}?"
 {% endif %}}
 
 $wanted = Get-Content $listFile -Raw -Encoding UTF8 | ConvertFrom-Json
 if (-not $wanted -or @($wanted).Count -eq 0) {
-{% if es %}    Write-Host "No hay plugins declarados. Nada que hacer." -ForegroundColor Yellow
+{% if is_spanish %}    Write-Host "No hay plugins declarados. Nada que hacer." -ForegroundColor Yellow
 {% else %}    Write-Host "No plugins declared. Nothing to do." -ForegroundColor Yellow
 {% endif %}    return
 }
 
-{% if es %}Write-Host "Descargando el registro de plugins de Obsidian..." -ForegroundColor DarkGray
+{% if is_spanish %}Write-Host "Descargando el registro de plugins de Obsidian..." -ForegroundColor DarkGray
 {% else %}Write-Host "Fetching the Obsidian plugin registry..." -ForegroundColor DarkGray
 {% endif %}$repoById = @{}
 foreach ($entry in (Invoke-RestMethod -Uri $registryUrl -UseBasicParsing)) {
@@ -89,7 +89,7 @@ foreach ($id in $wanted) {
     $target = Join-Path $pluginsDir $id
 
     if ((Test-Path (Join-Path $target 'main.js')) -and -not $Force) {
-{% if es %}        Write-Host ("  = {0} (ya instalado)" -f $id) -ForegroundColor DarkGray
+{% if is_spanish %}        Write-Host ("  = {0} (ya instalado)" -f $id) -ForegroundColor DarkGray
 {% else %}        Write-Host ("  = {0} (already installed)" -f $id) -ForegroundColor DarkGray
 {% endif %}        $skipped++
         continue
@@ -97,7 +97,7 @@ foreach ($id in $wanted) {
 
     $repo = $repoById[$id]
     if (-not $repo) {
-{% if es %}        Write-Host ("  ! {0}: no esta en el registro oficial. Instalalo a mano desde Obsidian." -f $id) -ForegroundColor Yellow
+{% if is_spanish %}        Write-Host ("  ! {0}: no esta en el registro oficial. Instalalo a mano desde Obsidian." -f $id) -ForegroundColor Yellow
 {% else %}        Write-Host ("  ! {0}: not in the official registry. Install it by hand from Obsidian." -f $id) -ForegroundColor Yellow
 {% endif %}        $failed += $id
         continue
@@ -109,7 +109,7 @@ foreach ($id in $wanted) {
         $release = Select-Release -Releases $releases
 
         if (-not $release) {
-{% if es %}            throw "ninguna release publica main.js"
+{% if is_spanish %}            throw "ninguna release publica main.js"
 {% else %}            throw "no release publishes main.js"
 {% endif %}        }
 
@@ -131,7 +131,7 @@ foreach ($id in $wanted) {
 }
 
 Write-Host ""
-{% if es %}Write-Host ("Instalados: {0} | Ya estaban: {1} | Fallidos: {2}" -f $installed, $skipped, $failed.Count)
+{% if is_spanish %}Write-Host ("Instalados: {0} | Ya estaban: {1} | Fallidos: {2}" -f $installed, $skipped, $failed.Count)
 if ($failed.Count -gt 0) {
     Write-Host ("Revisa a mano: {0}" -f ($failed -join ', ')) -ForegroundColor Yellow
     Write-Host "Si el error es 403, es el limite de la API de GitHub sin autenticar (60/hora). Espera un rato." -ForegroundColor DarkGray

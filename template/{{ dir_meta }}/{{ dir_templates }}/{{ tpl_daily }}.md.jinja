@@ -2,7 +2,7 @@
 {%- set V_TITULO_ES = '{{date:dddd, D [de] MMMM [de] YYYY}}' -%}
 {%- set V_TITULO_EN = '{{date:dddd, D MMMM YYYY}}' -%}
 ---
-{% if es %}fecha: {{ V_FECHA }}
+{% if is_spanish %}fecha: {{ V_FECHA }}
 tags:
   - diario
 animo:{% else %}date: {{ V_FECHA }}
@@ -10,7 +10,7 @@ tags:
   - journal
 mood:{% endif %}
 ---
-{% if es %}
+{% if is_spanish %}
 # {{ V_TITULO_ES }}
 
 ## 🎯 Las tres de hoy

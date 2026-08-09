@@ -1,7 +1,7 @@
 {%- set V_TITULO = '{{title}}' -%}
 {%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - proyecto
 estado: activo
 inicio: {{ V_FECHA }}
@@ -15,7 +15,7 @@ area:{% endif %}
 ---
 
 # {{ V_TITULO }}
-{% if es %}
+{% if is_spanish %}
 ## 🎯 Resultado
 
 *Una frase. ¿Cómo sabré que está terminado? Tiene que ser verificable: alguien de fuera debería poder decir "sí, está hecho".*
@@ -50,7 +50,7 @@ area:{% endif %}
 
 ---
 
-**Al terminar:** cambia `estado` a `terminado` o `abandonado`, escribe abajo qué aprendiste, y mueve la nota a `{{ dir_archivo }}`.
+**Al terminar:** cambia `estado` a `terminado` o `abandonado`, escribe abajo qué aprendiste, y mueve la nota a `{{ dir_archive }}`.
 
 ## 🪞 Retrospectiva
 
@@ -91,7 +91,7 @@ area:{% endif %}
 
 ---
 
-**When it's over:** set `status` to `finished` or `abandoned`, write below what you learned, and move the note to `{{ dir_archivo }}`.
+**When it's over:** set `status` to `finished` or `abandoned`, write below what you learned, and move the note to `{{ dir_archive }}`.
 
 ## 🪞 Retrospective
 

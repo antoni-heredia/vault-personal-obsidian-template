@@ -2,7 +2,7 @@
 tags:
   - moc
 ---
-{% if es %}
+{% if is_spanish %}
 # 📥 Inbox
 
 Zona de aterrizaje. Aquí se captura sin pensar dónde va: enlaces, ideas sueltas, recortes, pendientes.
@@ -11,11 +11,11 @@ Zona de aterrizaje. Aquí se captura sin pensar dónde va: enlaces, ideas suelta
 
 ## Al procesar, cada nota acaba en uno de estos sitios
 
-- ¿Tiene fecha de fin y un resultado concreto? → `{{ dir_proyectos }}`
+- ¿Tiene fecha de fin y un resultado concreto? → `{{ dir_projects }}`
 - ¿Es una responsabilidad continua sin fecha de fin? → `{{ dir_areas }}`
-- ¿Es material de referencia sobre un tema? → `{{ dir_recursos }}`
-- ¿Es una idea propia que quiero desarrollar? → `{{ dir_notas }}`
-- ¿Ya no aplica? → `{{ dir_archivo }}` (o borrar, si no aporta nada)
+- ¿Es material de referencia sobre un tema? → `{{ dir_resources }}`
+- ¿Es una idea propia que quiero desarrollar? → `{{ dir_notes }}`
+- ¿Ya no aplica? → `{{ dir_archive }}` (o borrar, si no aporta nada)
 
 ## Sin procesar
 
@@ -38,11 +38,11 @@ Landing zone. You capture here without thinking about where it goes: links, loos
 
 ## When processing, every note ends up in one of these
 
-- Does it have an end date and a concrete outcome? → `{{ dir_proyectos }}`
+- Does it have an end date and a concrete outcome? → `{{ dir_projects }}`
 - Is it an ongoing responsibility with no end date? → `{{ dir_areas }}`
-- Is it reference material on a topic? → `{{ dir_recursos }}`
-- Is it an idea of yours you want to develop? → `{{ dir_notas }}`
-- No longer relevant? → `{{ dir_archivo }}` (or delete it, if it adds nothing)
+- Is it reference material on a topic? → `{{ dir_resources }}`
+- Is it an idea of yours you want to develop? → `{{ dir_notes }}`
+- No longer relevant? → `{{ dir_archive }}` (or delete it, if it adds nothing)
 
 ## Unprocessed
 

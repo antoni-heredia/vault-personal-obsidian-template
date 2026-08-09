@@ -1,7 +1,7 @@
 {%- set V_TITULO = '{{title}}' -%}
 {%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - lectura
 tipo: libro
 autor:
@@ -23,7 +23,7 @@ finished:{% endif %}
 ---
 
 # {{ V_TITULO }}
-{% if es %}
+{% if is_spanish %}
 > [!info] Ficha
 > **Autor:**
 > **Tipo:** libro / artículo / vídeo / podcast / curso
@@ -49,7 +49,7 @@ finished:{% endif %}
 
 ## 🧠 Qué me llevo
 
-*Ideas que merecen convertirse en nota permanente en `{{ dir_notas }}`. Enlázalas aquí cuando las escribas.*
+*Ideas que merecen convertirse en nota permanente en `{{ dir_notes }}`. Enlázalas aquí cuando las escribas.*
 
 -
 
@@ -84,7 +84,7 @@ finished:{% endif %}
 
 ## 🧠 What I'm taking away
 
-*Ideas that deserve to become a permanent note in `{{ dir_notas }}`. Link them here once you write them.*
+*Ideas that deserve to become a permanent note in `{{ dir_notes }}`. Link them here once you write them.*
 
 -
 

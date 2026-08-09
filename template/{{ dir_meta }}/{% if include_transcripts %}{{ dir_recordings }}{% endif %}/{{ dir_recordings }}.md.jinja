@@ -2,11 +2,11 @@
 tags:
   - moc
 ---
-{% if es %}
+{% if is_spanish %}
 # 🎙️ Grabaciones
 
-Buzón de audio pendiente de transcribir. La transcripción va a `{{ dir_meta }}/{{ dir_transcripciones }}`.
-{% if en_la_nube %}
+Buzón de audio pendiente de transcribir. La transcripción va a `{{ dir_meta }}/{{ dir_transcripts }}`.
+{% if cloud_synced %}
 ## Ojo con el espacio
 
 Esta carpeta se sincroniza con la nube: **todo lo que dejes aquí se sube**. Una hora de audio en `m4a` son unos 30 MB; en `wav`, más de 600 MB. Graba siempre en formato comprimido y borra el audio cuando tengas la transcripción revisada y la nota hecha.
@@ -15,12 +15,12 @@ Esta carpeta se sincroniza con la nube: **todo lo que dejes aquí se sube**. Una
 
 Borra el audio cuando tengas la transcripción revisada y la nota hecha. Lo que merece la pena conservar es el texto, no el `wav`.
 {% endif %}
-← [[Home]] · [[{{ dir_recursos }}/{{ n_guia_audio }}|Guía completa]]
+← [[Home]] · [[{{ dir_resources }}/{{ n_audio_guide }}|Guía completa]]
 {% else %}
 # 🎙️ Recordings
 
-Inbox for audio pending transcription. The transcript goes to `{{ dir_meta }}/{{ dir_transcripciones }}`.
-{% if en_la_nube %}
+Inbox for audio pending transcription. The transcript goes to `{{ dir_meta }}/{{ dir_transcripts }}`.
+{% if cloud_synced %}
 ## Watch the disk space
 
 This folder syncs to the cloud: **everything you drop here gets uploaded**. One hour of audio in `m4a` is about 30 MB; in `wav`, over 600 MB. Always record in a compressed format and delete the audio once you've reviewed the transcript and written the note.
@@ -29,5 +29,5 @@ This folder syncs to the cloud: **everything you drop here gets uploaded**. One 
 
 Delete the audio once you've reviewed the transcript and written the note. What's worth keeping is the text, not the `wav`.
 {% endif %}
-← [[Home]] · [[{{ dir_recursos }}/{{ n_guia_audio }}|Full guide]]
+← [[Home]] · [[{{ dir_resources }}/{{ n_audio_guide }}|Full guide]]
 {% endif %}

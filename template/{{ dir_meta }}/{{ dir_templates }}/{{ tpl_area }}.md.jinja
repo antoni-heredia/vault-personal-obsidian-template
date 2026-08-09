@@ -1,7 +1,7 @@
 {%- set V_TITULO = '{{title}}' -%}
 {%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - area
 revisado: {{ V_FECHA }}{% else %}tags:
   - area
@@ -9,7 +9,7 @@ reviewed: {{ V_FECHA }}{% endif %}
 ---
 
 # {{ V_TITULO }}
-{% if es %}
+{% if is_spanish %}
 ## 🎚️ El estándar
 
 *¿Qué nivel quiero mantener aquí? No un objetivo con fecha, sino una línea por debajo de la cual no quiero caer. Ej.: "entrenar tres veces por semana", "cero facturas sin pagar a fin de mes".*

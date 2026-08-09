@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-{% if es %}# Descarga los plugins de la comunidad declarados en .obsidian/community-plugins.json.
+{% if is_spanish %}# Descarga los plugins de la comunidad declarados en .obsidian/community-plugins.json.
 #
 # El vault versiona la configuración de los plugins (data.json), no su código.
 # Este script resuelve cada id contra el registro oficial de Obsidian y baja
@@ -31,7 +31,7 @@ for arg in "$@"; do
     --force) FORCE=1 ;;
     --prerelease) PRERELEASE=1 ;;
     *)
-{% if es %}      echo "Opción desconocida: $arg" >&2
+{% if is_spanish %}      echo "Opción desconocida: $arg" >&2
 {% else %}      echo "Unknown option: $arg" >&2
 {% endif %}      exit 2
       ;;
@@ -39,7 +39,7 @@ for arg in "$@"; do
 done
 
 if ! command -v python3 >/dev/null 2>&1; then
-{% if es %}  echo "Falta 'python3'. Instálalo y vuelve a intentarlo." >&2
+{% if is_spanish %}  echo "Falta 'python3'. Instálalo y vuelve a intentarlo." >&2
 {% else %}  echo "Missing 'python3'. Install it and try again." >&2
 {% endif %}  exit 1
 fi
@@ -88,18 +88,18 @@ def pick_release(releases):
 
 
 if not os.path.exists(LIST_FILE):
-{% if es %}    sys.exit("No se encuentra %s. Este script debe vivir en <vault>/{{ dir_meta }}/{{ dir_scripts }}." % LIST_FILE)
+{% if is_spanish %}    sys.exit("No se encuentra %s. Este script debe vivir en <vault>/{{ dir_meta }}/{{ dir_scripts }}." % LIST_FILE)
 {% else %}    sys.exit("Cannot find %s. This script must live in <vault>/{{ dir_meta }}/{{ dir_scripts }}." % LIST_FILE)
 {% endif %}
 with open(LIST_FILE, encoding="utf-8") as fh:
     wanted = json.load(fh)
 
 if not wanted:
-{% if es %}    print("No hay plugins declarados. Nada que hacer.")
+{% if is_spanish %}    print("No hay plugins declarados. Nada que hacer.")
 {% else %}    print("No plugins declared. Nothing to do.")
 {% endif %}    raise SystemExit(0)
 
-{% if es %}print("Descargando el registro de plugins de Obsidian...")
+{% if is_spanish %}print("Descargando el registro de plugins de Obsidian...")
 {% else %}print("Fetching the Obsidian plugin registry...")
 {% endif %}repo_by_id = {e["id"]: e["repo"] for e in json.loads(fetch(REGISTRY))}
 
@@ -110,14 +110,14 @@ for plugin_id in wanted:
     target = os.path.join(PLUGINS_DIR, plugin_id)
 
     if os.path.exists(os.path.join(target, "main.js")) and not FORCE:
-{% if es %}        print("  = %s (ya instalado)" % plugin_id)
+{% if is_spanish %}        print("  = %s (ya instalado)" % plugin_id)
 {% else %}        print("  = %s (already installed)" % plugin_id)
 {% endif %}        skipped += 1
         continue
 
     repo = repo_by_id.get(plugin_id)
     if not repo:
-{% if es %}        print("  ! %s: no está en el registro oficial. Instálalo a mano desde Obsidian." % plugin_id)
+{% if is_spanish %}        print("  ! %s: no está en el registro oficial. Instálalo a mano desde Obsidian." % plugin_id)
 {% else %}        print("  ! %s: not in the official registry. Install it by hand from Obsidian." % plugin_id)
 {% endif %}        failed.append(plugin_id)
         continue
@@ -127,7 +127,7 @@ for plugin_id in wanted:
         release = pick_release(releases)
 
         if release is None:
-{% if es %}            raise RuntimeError("ninguna release publica main.js")
+{% if is_spanish %}            raise RuntimeError("ninguna release publica main.js")
 {% else %}            raise RuntimeError("no release publishes main.js")
 {% endif %}
         assets = {a["name"]: a["browser_download_url"] for a in release["assets"]}
@@ -144,7 +144,7 @@ for plugin_id in wanted:
         failed.append(plugin_id)
 
 print("")
-{% if es %}print("Instalados: %d | Ya estaban: %d | Fallidos: %d" % (installed, skipped, len(failed)))
+{% if is_spanish %}print("Instalados: %d | Ya estaban: %d | Fallidos: %d" % (installed, skipped, len(failed)))
 if failed:
     print("Revisa a mano: %s" % ", ".join(failed))
     print("Si el error es 403, es el límite de la API de GitHub sin autenticar (60/hora). Espera un rato.")

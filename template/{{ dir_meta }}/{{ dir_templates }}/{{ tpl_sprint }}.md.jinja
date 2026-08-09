@@ -1,6 +1,6 @@
 {%- set V_TITULO = '{{title}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - sprint
 estado: planificando
 inicio:
@@ -20,8 +20,8 @@ completed:{% endif %}
 ---
 
 # Sprint {{ V_TITULO }}
-{% if es %}
-**Del** `inicio` **al** `fin` · Tablero: [[{{ V_TITULO }} {{ suf_tablero }}]]
+{% if is_spanish %}
+**Del** `inicio` **al** `fin` · Tablero: [[{{ V_TITULO }} {{ suffix_board }}]]
 
 ## 🎯 Objetivo del sprint
 
@@ -37,7 +37,7 @@ completed:{% endif %}
 
 ```tasks
 not done
-path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suf_tablero }}
+path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suffix_board }}
 sort by priority
 short mode
 ```
@@ -58,7 +58,7 @@ short mode
 
 ```tasks
 done
-path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suf_tablero }}
+path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suffix_board }}
 short mode
 ```
 
@@ -89,7 +89,7 @@ short mode
 - Sprint anterior: [[ ]]
 - Sprint siguiente: [[ ]]
 {% else %}
-**From** `start` **to** `end` · Board: [[{{ V_TITULO }} {{ suf_tablero }}]]
+**From** `start` **to** `end` · Board: [[{{ V_TITULO }} {{ suffix_board }}]]
 
 ## 🎯 Sprint goal
 
@@ -105,7 +105,7 @@ short mode
 
 ```tasks
 not done
-path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suf_tablero }}
+path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suffix_board }}
 sort by priority
 short mode
 ```
@@ -126,7 +126,7 @@ short mode
 
 ```tasks
 done
-path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suf_tablero }}
+path includes {{ V_TITULO }}/{{ V_TITULO }} {{ suffix_board }}
 short mode
 ```
 

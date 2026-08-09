@@ -2,7 +2,7 @@
 tags:
   - moc
 ---
-{% if es %}
+{% if is_spanish %}
 # 🧠 Notas
 
 Notas permanentes al estilo Zettelkasten. Esta es la parte del vault que se vuelve más valiosa con los años, mientras que Proyectos y Áreas se vacían y se renuevan.
@@ -16,14 +16,14 @@ Notas permanentes al estilo Zettelkasten. Esta es la parte del vault que se vuel
 
 ## Cómo nace una nota
 
-Lees algo en `{{ dir_recursos }}` → te llama la atención una idea → la reescribes con tus palabras en una nota nueva (`{{ tpl_permanente }}`) → la enlazas con lo que ya tenías.
+Lees algo en `{{ dir_resources }}` → te llama la atención una idea → la reescribes con tus palabras en una nota nueva (`{{ tpl_permanent }}`) → la enlazas con lo que ya tenías.
 
 ## Todas las notas
 
 ```dataview
 LIST
-FROM "{{ dir_notas }}"
-WHERE file.name != "{{ n_notas }}"
+FROM "{{ dir_notes }}"
+WHERE file.name != "{{ n_notes }}"
 SORT file.ctime DESC
 ```
 
@@ -46,14 +46,14 @@ Permanent notes, Zettelkasten style. This is the part of the vault that gets mor
 
 ## How a note is born
 
-You read something in `{{ dir_recursos }}` → an idea catches your attention → you rewrite it in your own words in a new note (`{{ tpl_permanente }}`) → you link it to what you already had.
+You read something in `{{ dir_resources }}` → an idea catches your attention → you rewrite it in your own words in a new note (`{{ tpl_permanent }}`) → you link it to what you already had.
 
 ## All notes
 
 ```dataview
 LIST
-FROM "{{ dir_notas }}"
-WHERE file.name != "{{ n_notas }}"
+FROM "{{ dir_notes }}"
+WHERE file.name != "{{ n_notes }}"
 SORT file.ctime DESC
 ```
 

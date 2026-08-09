@@ -2,20 +2,20 @@
 tags:
   - moc
 ---
-{% if es %}
+{% if is_spanish %}
 # 📚 Recursos
 
 Material de referencia sobre temas que te interesan, pero que no son una responsabilidad activa: apuntes de libros, artículos, recetas, tutoriales, documentación.
 
 La prueba para distinguirlo de un área: si desapareciera mañana, ¿pasaría algo? Si la respuesta es "nada grave", es un recurso.
 
-Las notas de lectura se crean con `{{ tpl_lectura }}`. Lo que aprendas de ellas y quieras conservar como idea propia, destílalo en una nota de `{{ dir_notas }}`.
+Las notas de lectura se crean con `{{ tpl_reading }}`. Lo que aprendas de ellas y quieras conservar como idea propia, destílalo en una nota de `{{ dir_notes }}`.
 
 ## Guías
 
 Notas que hacen de portada de un tema y desde las que cuelga el resto.
-{% if incluir_transcripciones %}
-- [[{{ n_guia_audio }}]] — audio → transcripción → nota
+{% if include_transcripts %}
+- [[{{ n_audio_guide }}]] — audio → transcripción → nota
 {% else %}
 *Todavía ninguna. Cuando un tema empiece a ocupar varias notas, crea aquí su portada.*
 {% endif %}
@@ -23,8 +23,8 @@ Notas que hacen de portada de un tema y desde las que cuelga el resto.
 
 ```dataview
 TABLE tipo, autor, estado
-FROM "{{ dir_recursos }}"
-WHERE file.name != "{{ n_recursos }}"
+FROM "{{ dir_resources }}"
+WHERE file.name != "{{ n_resources }}"
 SORT file.mtime DESC
 ```
 
@@ -38,13 +38,13 @@ Reference material on topics you care about but that aren't an active responsibi
 
 The test that separates this from an area: if it vanished tomorrow, would anything happen? If the answer is "nothing serious", it's a resource.
 
-Reading notes are created from `{{ tpl_lectura }}`. Whatever you learn from them and want to keep as your own idea, distil into a note in `{{ dir_notas }}`.
+Reading notes are created from `{{ tpl_reading }}`. Whatever you learn from them and want to keep as your own idea, distil into a note in `{{ dir_notes }}`.
 
 ## Guides
 
 Notes that act as the front page of a topic, with the rest hanging off them.
-{% if incluir_transcripciones %}
-- [[{{ n_guia_audio }}]] — audio → transcript → note
+{% if include_transcripts %}
+- [[{{ n_audio_guide }}]] — audio → transcript → note
 {% else %}
 *None yet. When a topic starts spanning several notes, create its front page here.*
 {% endif %}
@@ -52,8 +52,8 @@ Notes that act as the front page of a topic, with the rest hanging off them.
 
 ```dataview
 TABLE type, author, status
-FROM "{{ dir_recursos }}"
-WHERE file.name != "{{ n_recursos }}"
+FROM "{{ dir_resources }}"
+WHERE file.name != "{{ n_resources }}"
 SORT file.mtime DESC
 ```
 

@@ -1,7 +1,7 @@
 {%- set V_TITULO = '{{title}}' -%}
 {%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - nota
 creada: {{ V_FECHA }}{% else %}tags:
   - note
@@ -9,7 +9,7 @@ created: {{ V_FECHA }}{% endif %}
 ---
 
 # {{ V_TITULO }}
-{% if es %}
+{% if is_spanish %}
 *El título debería ser una afirmación, no un tema. "El interés compuesto premia el tiempo, no la cantidad" en vez de "Interés compuesto".*
 
 ## La idea

@@ -1,13 +1,13 @@
 {%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
 {%- set V_SEMANA = '{{date:YYYY-[W]WW}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - revision
 fecha: {{ V_FECHA }}{% else %}tags:
   - review
 date: {{ V_FECHA }}{% endif %}
 ---
-{% if es %}
+{% if is_spanish %}
 # Revisión semanal — {{ V_SEMANA }}
 
 Media hora a la semana. Es lo que evita que el vault se convierta en un desván.
@@ -21,11 +21,11 @@ Media hora a la semana. Es lo que evita que el vault se convierta en un desván.
 
 - [ ] Cada proyecto activo: ¿cuál es el siguiente paso concreto?
 - [ ] ¿Algún proyecto lleva semanas sin moverse? Decidir: retomarlo o archivarlo
-- [ ] Mover lo terminado a `{{ dir_archivo }}`
+- [ ] Mover lo terminado a `{{ dir_archive }}`
 
 ## 3. Conectar
 
-- [ ] Notas nuevas de `{{ dir_notas }}`: ¿tienen sus dos enlaces?
+- [ ] Notas nuevas de `{{ dir_notes }}`: ¿tienen sus dos enlaces?
 - [ ] Mirar el grafo: ¿hay islas que deberían tocarse?
 
 ## 4. Mirar atrás
@@ -47,11 +47,11 @@ Half an hour a week. It's what stops the vault turning into an attic.
 
 - [ ] Every active project: what's the concrete next step?
 - [ ] Has any project sat still for weeks? Decide: pick it up or archive it
-- [ ] Move what's finished to `{{ dir_archivo }}`
+- [ ] Move what's finished to `{{ dir_archive }}`
 
 ## 3. Connect
 
-- [ ] New notes in `{{ dir_notas }}`: do they have their two links?
+- [ ] New notes in `{{ dir_notes }}`: do they have their two links?
 - [ ] Look at the graph: are there islands that should be touching?
 
 ## 4. Look back

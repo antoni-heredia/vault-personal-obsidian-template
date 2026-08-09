@@ -1,24 +1,24 @@
 ---
 tags:
   - sprint
-{% if es %}estado: activo
-inicio: {{ sprint_inicio }}
-fin: {{ sprint_fin }}
+{% if is_spanish %}estado: activo
+inicio: {{ sprint_start }}
+fin: {{ sprint_end }}
 objetivo:
 capacidad_horas:
 comprometido:
 completado:{% else %}status: active
-start: {{ sprint_inicio }}
-end: {{ sprint_fin }}
+start: {{ sprint_start }}
+end: {{ sprint_end }}
 goal:
 capacity_hours:
 committed:
 completed:{% endif %}
 ---
 
-# Sprint {{ sprint_semana }}
-{% if es %}
-**Del {{ sprint_inicio }} al {{ sprint_fin }}** · Tablero: [[{{ sprint_semana }} {{ suf_tablero }}]]
+# Sprint {{ sprint_week }}
+{% if is_spanish %}
+**Del {{ sprint_start }} al {{ sprint_end }}** · Tablero: [[{{ sprint_week }} {{ suffix_board }}]]
 
 > [!tip] Primer sprint
 > Este es el sprint de rodaje. No intentes acertar con la capacidad: apunta lo que creías que cabía y lo que cupo de verdad. La diferencia entre esas dos cifras es lo único que te interesa del primer sprint.
@@ -37,7 +37,7 @@ completed:{% endif %}
 
 ```tasks
 not done
-path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+path includes {{ sprint_week }}/{{ sprint_week }} {{ suffix_board }}
 sort by priority
 short mode
 ```
@@ -58,7 +58,7 @@ short mode
 
 ```tasks
 done
-path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+path includes {{ sprint_week }}/{{ sprint_week }} {{ suffix_board }}
 short mode
 ```
 
@@ -85,12 +85,12 @@ short mode
 
 ## 🔗 Enlaces
 
-- [[{{ sprint_semana }} {{ suf_tablero }}|Tablero de este sprint]] — donde viven las tareas
+- [[{{ sprint_week }} {{ suffix_board }}|Tablero de este sprint]] — donde viven las tareas
 - [[{{ dir_sprints }}/{{ n_sprints }}|{{ n_sprints }}]] · [[{{ n_backlog }}]] — sistema y piscina de trabajo
 - Sprint anterior: —
 - Sprint siguiente: [[ ]]
 {% else %}
-**From {{ sprint_inicio }} to {{ sprint_fin }}** · Board: [[{{ sprint_semana }} {{ suf_tablero }}]]
+**From {{ sprint_start }} to {{ sprint_end }}** · Board: [[{{ sprint_week }} {{ suffix_board }}]]
 
 > [!tip] First sprint
 > This is the shakedown sprint. Don't try to get capacity right: write down what you thought would fit and what actually fitted. The gap between those two numbers is the only thing the first sprint is good for.
@@ -109,7 +109,7 @@ short mode
 
 ```tasks
 not done
-path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+path includes {{ sprint_week }}/{{ sprint_week }} {{ suffix_board }}
 sort by priority
 short mode
 ```
@@ -130,7 +130,7 @@ short mode
 
 ```tasks
 done
-path includes {{ sprint_semana }}/{{ sprint_semana }} {{ suf_tablero }}
+path includes {{ sprint_week }}/{{ sprint_week }} {{ suffix_board }}
 short mode
 ```
 
@@ -157,7 +157,7 @@ short mode
 
 ## 🔗 Links
 
-- [[{{ sprint_semana }} {{ suf_tablero }}|This sprint's board]] — where the tasks live
+- [[{{ sprint_week }} {{ suffix_board }}|This sprint's board]] — where the tasks live
 - [[{{ dir_sprints }}/{{ n_sprints }}|{{ n_sprints }}]] · [[{{ n_backlog }}]] — the system and the work pool
 - Previous sprint: —
 - Next sprint: [[ ]]

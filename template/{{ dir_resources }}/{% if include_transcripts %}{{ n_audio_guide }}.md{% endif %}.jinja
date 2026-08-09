@@ -3,17 +3,17 @@ tags:
   - recurso
   - flujo
 ---
-{% if es %}
-# {{ n_guia_audio }}
+{% if is_spanish %}
+# {{ n_audio_guide }}
 
 Cómo convertir una reunión o una nota de voz en una nota del vault sin que se pierda nada por el camino.
 
 ## El flujo en tres pasos
 
 ```
-🎙️ Grabar          →  {{ dir_meta }}/{{ dir_grabaciones }}/
-📝 Transcribir     →  {{ dir_meta }}/{{ dir_transcripciones }}/
-🧠 Generar nota    →  {{ dir_proyectos }}/ o {{ dir_diario }}/   (con {{ tpl_reunion }})
+🎙️ Grabar          →  {{ dir_meta }}/{{ dir_recordings }}/
+📝 Transcribir     →  {{ dir_meta }}/{{ dir_transcripts }}/
+🧠 Generar nota    →  {{ dir_projects }}/ o {{ dir_journal }}/   (con {{ tpl_meeting }})
 ```
 
 ---
@@ -36,7 +36,7 @@ Cómo convertir una reunión o una nota de voz en una nota del vault sin que se 
 
 **Opción A — la transcripción nativa de la plataforma. Es la que deberías usar.**
 
-Cada participante entra por su propio canal, así que **sabe quién dijo qué** — algo que ninguna transcripción sobre un audio mezclado puede darte. Además avisa a todos los asistentes automáticamente, que es lo que hay que hacer de todas formas. Descarga el resultado (mejor `.vtt` que `.docx`: es texto plano) a `{{ dir_meta }}/{{ dir_transcripciones }}`.
+Cada participante entra por su propio canal, así que **sabe quién dijo qué** — algo que ninguna transcripción sobre un audio mezclado puede darte. Además avisa a todos los asistentes automáticamente, que es lo que hay que hacer de todas formas. Descarga el resultado (mejor `.vtt` que `.docx`: es texto plano) a `{{ dir_meta }}/{{ dir_transcripts }}`.
 
 Dos pegas reales: tu organización puede tenerlo desactivado por política, y la calidad con vocabulario técnico suele ser mediocre.
 
@@ -69,16 +69,16 @@ Para lo demás, un modelo Whisper local (`whisper.cpp`, `faster-whisper` o cualq
 
 Aquí es donde esto se vuelve útil de verdad. Con un agente abierto en el vault, basta con pedirlo:
 
-> Lee `{{ dir_meta }}/{{ dir_transcripciones }}/2026-01-15 Reunion cliente.md` y genera la nota de reunión siguiendo `{{ tpl_reunion }}`. Guárdala en `{{ dir_proyectos }}`.
+> Lee `{{ dir_meta }}/{{ dir_transcripts }}/2026-01-15 Reunion cliente.md` y genera la nota de reunión siguiendo `{{ tpl_meeting }}`. Guárdala en `{{ dir_projects }}`.
 
 Las convenciones del vault están en `CLAUDE.md`, así que no hace falta explicar el formato cada vez.
 
 | Tipo de audio | Qué pedir |
 |---|---|
-| Reunión | Nota con `{{ tpl_reunion }}`: decisiones, acuerdos con responsable y fecha, temas abiertos |
-| Nota de voz con ideas | Destilar en una o varias notas de `{{ dir_notas }}`, una idea por nota |
+| Reunión | Nota con `{{ tpl_meeting }}`: decisiones, acuerdos con responsable y fecha, temas abiertos |
+| Nota de voz con ideas | Destilar en una o varias notas de `{{ dir_notes }}`, una idea por nota |
 | Brainstorming | Agrupar por temas y sacar las tareas al [[{{ n_backlog }}]] |
-| Entrevista o clase | Nota de lectura con `{{ tpl_lectura }}`, con las citas literales que valgan |
+| Entrevista o clase | Nota de lectura con `{{ tpl_reading }}`, con las citas literales que valgan |
 
 **Revisa siempre cifras, fechas y nombres** contra el audio antes de dar la nota por buena. Es donde falla la transcripción, y por tanto donde puede fallar la nota.
 
@@ -86,22 +86,22 @@ Las convenciones del vault están en `CLAUDE.md`, así que no hace falta explica
 
 ## Mantenimiento
 
-- Borra el audio de `{{ dir_meta }}/{{ dir_grabaciones }}` cuando la nota esté hecha.{% if en_la_nube %} El vault se sincroniza con la nube y el audio ocupa mucho: una hora en `m4a` son ~30 MB; en `wav`, más de 600 MB.{% endif %}
+- Borra el audio de `{{ dir_meta }}/{{ dir_recordings }}` cuando la nota esté hecha.{% if cloud_synced %} El vault se sincroniza con la nube y el audio ocupa mucho: una hora en `m4a` son ~30 MB; en `wav`, más de 600 MB.{% endif %}
 - Las transcripciones sí merece la pena conservarlas: son texto, pesan nada, y la búsqueda global las encuentra.
 - Mantén el entorno de transcripción (modelos, librerías) **fuera del vault**: son gigas que no pintan nada aquí.
 
-← [[{{ dir_recursos }}/{{ n_recursos }}|{{ n_recursos }}]] · [[Home]]
+← [[{{ dir_resources }}/{{ n_resources }}|{{ n_resources }}]] · [[Home]]
 {% else %}
-# {{ n_guia_audio }}
+# {{ n_audio_guide }}
 
 How to turn a meeting or a voice memo into a vault note without losing anything on the way.
 
 ## The flow in three steps
 
 ```
-🎙️ Record       →  {{ dir_meta }}/{{ dir_grabaciones }}/
-📝 Transcribe   →  {{ dir_meta }}/{{ dir_transcripciones }}/
-🧠 Write note   →  {{ dir_proyectos }}/ or {{ dir_diario }}/   (using {{ tpl_reunion }})
+🎙️ Record       →  {{ dir_meta }}/{{ dir_recordings }}/
+📝 Transcribe   →  {{ dir_meta }}/{{ dir_transcripts }}/
+🧠 Write note   →  {{ dir_projects }}/ or {{ dir_journal }}/   (using {{ tpl_meeting }})
 ```
 
 ---
@@ -124,7 +124,7 @@ How to turn a meeting or a voice memo into a vault note without losing anything 
 
 **Option A — the platform's own transcription. This is the one you should use.**
 
-Each participant comes in on their own channel, so it **knows who said what** — something no transcription of a mixed-down recording can give you. It also notifies every attendee automatically, which you should be doing anyway. Download the result (prefer `.vtt` over `.docx`: it's plain text) into `{{ dir_meta }}/{{ dir_transcripciones }}`.
+Each participant comes in on their own channel, so it **knows who said what** — something no transcription of a mixed-down recording can give you. It also notifies every attendee automatically, which you should be doing anyway. Download the result (prefer `.vtt` over `.docx`: it's plain text) into `{{ dir_meta }}/{{ dir_transcripts }}`.
 
 Two real drawbacks: your organisation may have it disabled by policy, and quality on technical vocabulary tends to be mediocre.
 
@@ -157,16 +157,16 @@ For everything else, a local Whisper model (`whisper.cpp`, `faster-whisper` or a
 
 This is where it actually pays off. With an agent open in the vault, just ask:
 
-> Read `{{ dir_meta }}/{{ dir_transcripciones }}/2026-01-15 Client meeting.md` and write the meeting note following `{{ tpl_reunion }}`. Save it in `{{ dir_proyectos }}`.
+> Read `{{ dir_meta }}/{{ dir_transcripts }}/2026-01-15 Client meeting.md` and write the meeting note following `{{ tpl_meeting }}`. Save it in `{{ dir_projects }}`.
 
 The vault's conventions live in `CLAUDE.md`, so you don't have to explain the format every time.
 
 | Kind of audio | What to ask for |
 |---|---|
-| Meeting | Note using `{{ tpl_reunion }}`: decisions, agreements with owner and date, open topics |
-| Voice memo with ideas | Distil into one or more notes in `{{ dir_notas }}`, one idea per note |
+| Meeting | Note using `{{ tpl_meeting }}`: decisions, agreements with owner and date, open topics |
+| Voice memo with ideas | Distil into one or more notes in `{{ dir_notes }}`, one idea per note |
 | Brainstorm | Group by topic and push the tasks to [[{{ n_backlog }}]] |
-| Interview or lecture | Reading note using `{{ tpl_lectura }}`, keeping the quotes worth keeping |
+| Interview or lecture | Reading note using `{{ tpl_reading }}`, keeping the quotes worth keeping |
 
 **Always check figures, dates and names** against the audio before calling the note done. That's where the transcript fails, and therefore where the note can fail.
 
@@ -174,9 +174,9 @@ The vault's conventions live in `CLAUDE.md`, so you don't have to explain the fo
 
 ## Maintenance
 
-- Delete the audio in `{{ dir_meta }}/{{ dir_grabaciones }}` once the note is written.{% if en_la_nube %} The vault syncs to the cloud and audio is heavy: one hour in `m4a` is ~30 MB; in `wav`, over 600 MB.{% endif %}
+- Delete the audio in `{{ dir_meta }}/{{ dir_recordings }}` once the note is written.{% if cloud_synced %} The vault syncs to the cloud and audio is heavy: one hour in `m4a` is ~30 MB; in `wav`, over 600 MB.{% endif %}
 - Transcripts are worth keeping: they're text, they weigh nothing, and global search finds them.
 - Keep the transcription environment (models, libraries) **outside the vault**: those are gigabytes that have no business here.
 
-← [[{{ dir_recursos }}/{{ n_recursos }}|{{ n_recursos }}]] · [[Home]]
+← [[{{ dir_resources }}/{{ n_resources }}|{{ n_resources }}]] · [[Home]]
 {% endif %}

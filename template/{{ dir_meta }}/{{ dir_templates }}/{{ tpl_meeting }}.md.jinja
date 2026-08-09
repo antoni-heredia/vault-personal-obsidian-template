@@ -2,7 +2,7 @@
 {%- set V_FECHA = '{{date:YYYY-MM-DD}}' -%}
 {%- set V_HORA = '{{time:HH:mm}}' -%}
 ---
-{% if es %}tags:
+{% if is_spanish %}tags:
   - reunion
 fecha: {{ V_FECHA }}
 asistentes:
@@ -16,11 +16,11 @@ transcript:{% endif %}
 ---
 
 # {{ V_TITULO }}
-{% if es %}
+{% if is_spanish %}
 **Fecha:** {{ V_FECHA }} · {{ V_HORA }}
 **Asistentes:**
 **Objetivo:**
-{% if incluir_transcripciones %}**Transcripción:** [[ ]] *(si la hay — ver [[{{ dir_recursos }}/{{ n_guia_audio }}|el flujo]])*
+{% if include_transcripts %}**Transcripción:** [[ ]] *(si la hay — ver [[{{ dir_resources }}/{{ n_audio_guide }}|el flujo]])*
 {% endif %}
 ## 📋 Temas
 
@@ -53,7 +53,7 @@ transcript:{% endif %}
 **Date:** {{ V_FECHA }} · {{ V_HORA }}
 **Attendees:**
 **Purpose:**
-{% if incluir_transcripciones %}**Transcript:** [[ ]] *(if there is one — see [[{{ dir_recursos }}/{{ n_guia_audio }}|the workflow]])*
+{% if include_transcripts %}**Transcript:** [[ ]] *(if there is one — see [[{{ dir_resources }}/{{ n_audio_guide }}|the workflow]])*
 {% endif %}
 ## 📋 Topics
 

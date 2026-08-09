@@ -65,17 +65,19 @@ Trae los cambios de la plantilla respetando tus notas. Las respuestas de la prim
 
 | Pregunta | Por defecto | Qué cambia |
 |---|---|---|
-| `idioma` | `es` | Nombres de carpeta, plantillas y texto de todas las notas |
-| `nombre_vault` | `Personal` | Cabecera de `Home.md` y de `CLAUDE.md` |
-| `autor` | *(vacío)* | Línea de autoría en `CLAUDE.md` |
-| `sprint_semana` | `2026-W01` | Semana ISO del primer sprint (`YYYY-Wnn`) |
-| `sprint_inicio` / `sprint_fin` | | Fechas del primer sprint |
-| `en_la_nube` | `true` | Avisos sobre tamaño de adjuntos; desaconseja el plugin Git |
-| `tema` | `obsidian` | Tema claro, oscuro o el del sistema |
-| `incluir_transcripciones` | `true` | Carpetas de grabaciones y transcripciones más su guía |
-| `incluir_plugin_git` | `not en_la_nube` | Activa Obsidian Git |
-| `incluir_plugin_ia` | `true` | Activa el plugin de agentes de código dentro del vault |
-| `incluir_editing_toolbar` | `true` | Activa la barra de edición flotante |
+| `language` | `en` | Nombres de carpeta, plantillas y texto de todas las notas |
+| `vault_name` | `Personal` | Cabecera de `Home.md` y de `CLAUDE.md` |
+| `author` | *(vacío)* | Línea de autoría en `CLAUDE.md` |
+| `sprint_week` | `2026-W01` | Semana ISO del primer sprint (`YYYY-Wnn`) |
+| `sprint_start` / `sprint_end` | | Fechas del primer sprint |
+| `cloud_synced` | `true` | Avisos sobre tamaño de adjuntos; desaconseja el plugin Git |
+| `theme` | `obsidian` | Tema claro, oscuro o el del sistema |
+| `include_transcripts` | `true` | Carpetas de grabaciones y transcripciones más su guía |
+| `include_git_plugin` | `not cloud_synced` | Activa Obsidian Git |
+| `include_ai_plugin` | `true` | Activa el plugin de agentes de código dentro del vault |
+| `include_editing_toolbar` | `true` | Activa la barra de edición flotante |
+
+Las preguntas y las variables están en inglés aunque generes el vault en español: es el idioma del repositorio, no el del vault.
 
 ## Plugins
 
@@ -112,11 +114,11 @@ Tres cosas que no son obvias y que conviene no deshacer sin querer:
 ## Desarrollo
 
 ```bash
-copier copy --data idioma=es --data sprint_semana=2026-W32 . /tmp/prueba-es
-copier copy --data idioma=en --data sprint_semana=2026-W32 . /tmp/prueba-en
+copier copy --data language=es --data sprint_week=2026-W32 . /tmp/prueba-es
+copier copy --data language=en --data sprint_week=2026-W32 . /tmp/prueba-en
 ```
 
-Los ficheros con sufijo `.jinja` se renderizan; el resto se copia tal cual. Los nombres de carpeta y de nota se derivan de variables calculadas (`dir_*`, `n_*`, `tpl_*`) declaradas en `copier.yml`, así que para añadir un idioma basta con extender esas variables y los bloques `{% if es %}` de cada nota.
+Los ficheros con sufijo `.jinja` se renderizan; el resto se copia tal cual. Los nombres de carpeta y de nota se derivan de variables calculadas (`dir_*`, `n_*`, `tpl_*`) declaradas en `copier.yml`, así que para añadir un idioma basta con extender esas variables y los bloques `{% if is_spanish %}` de cada nota.
 
 Las variables de Obsidian y Templater (`{{title}}`, `{{date}}`, `<% %>`) se protegen de Jinja con `{% set %}` al principio de cada plantilla.
 
